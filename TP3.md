@@ -1,7 +1,7 @@
 # TP3 : Sécurisation des VPS
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  STOYANOV, AUBOURG, TEXIER, TALIDEC
+Date de réalisation : 21 / 02 / 2025
 ## 
 ## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
 
@@ -44,19 +44,15 @@ Validation : Tentative de connexion SSH avec root (ssh root@ip) qui doit être r
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img3.png)
 
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
-sudo apt-get install iptables
-sudo iptables -L
-Chain INPUT : Cette chaîne accepte tout le trafic entrant (policy ACCEPT) sans règles spécifiques définies pour l'instant.
-Chain FORWARD : Cette chaîne a une politique par défaut de rejet (DROP) pour le trafic transitant par le pare-feu. Elle contient plusieurs règles :
-DOCKER-USER : Tout le trafic est dirigé vers cette chaîne utilisateur Docker.
-ACCEPT : Le trafic lié aux ponts Docker externes (docker-ext-bridges-v4) est accepté s'il est associé à des connexions établies ou liées.
-DOCKER-ISOLATION-STAGE-1 et DOCKER : Le trafic est dirigé vers ces chaînes pour des traitements spécifiques à Docker.
-ACCEPT : Une règle générale d'acceptation est présente, mais elle est probablement redondante étant donné les règles précédentes.
-Chain OUTPUT : Cette chaîne accepte tout le trafic sortant (policy ACCEPT) sans règles spécifiques définies.
-Chain DOCKER : Tout le trafic est rejeté (DROP) dans cette chaîne, ce qui signifie que par défaut, aucun trafic Docker n'est autorisé à moins d'être explicitement accepté par d'autres règles.
-Chain DOCKER-ISOLATION-STAGE-1 et DOCKER-ISOLATION-STAGE-2 : Ces chaînes sont utilisées pour l'isolation des conteneurs Docker. Tout le trafic est dirigé vers DOCKER-ISOLATION-STAGE-2, où il est finalement rejeté (DROP).
-Chain DOCKER-USER : Cette chaîne retourne tout le trafic (RETURN) au traitement normal, permettant ainsi aux utilisateurs de définir des règles personnalisées pour Docker.
-Ces règles montrent une configuration de base pour un environnement Docker, avec une isolation stricte par défaut et des possibilités de personnalisation via la chaîne DOCKER-USER.
+Commande : sudo apt-get install iptables
+
+Cette commande installe iptables, un outil permettant de configurer les règles de filtrage du trafic réseau sous Linux. Il agit comme un pare-feu en autorisant ou bloquant certaines connexions en fonction des règles définies.
+
+Commande : sudo iptables -L
+
+Cette commande liste (-L) les règles de filtrage actuellement appliquées dans les différentes chaînes (INPUT, FORWARD, OUTPUT). Par défaut, si aucune règle spécifique n'est ajoutée, le trafic peut être ouvert à toutes les connexions.
+
+Validation : Exécution de sudo iptables -L -v -n pour afficher les règles en détail (avec les nombres de paquets et adresses IP). Ensuite, des tests de connexion sont réalisés pour s’assurer que seules les connexions autorisées passent et que les connexions non souhaitées sont bloquées.
 
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
