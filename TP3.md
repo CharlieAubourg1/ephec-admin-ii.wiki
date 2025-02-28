@@ -25,7 +25,7 @@ Cela empêche les attaques automatisées ciblant le port SSH par défaut (22). A
 
 Validation : Test de la connexion SSH sur le nouveau port avec ssh -p <nouveau_port> user@ip.
 
-
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img1.png)
 - [ ] Créer un utilisateur avec des droits restreints
 sudo adduser username
 
@@ -33,6 +33,7 @@ Cette commande crée un nouvel utilisateur avec un répertoire personnel et un m
 
 Validation : Exécution de id username pour vérifier les groupes auxquels l’utilisateur appartient.
 
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img2.png)
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 sudo nano /etc/ssh/sshd_config
 
@@ -40,6 +41,7 @@ Cela empêche l’utilisateur root de se connecter directement en SSH, réduisan
 
 Validation : Tentative de connexion SSH avec root (ssh root@ip) qui doit être refusée.
 
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img3.png)
 
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 sudo apt-get install iptables
