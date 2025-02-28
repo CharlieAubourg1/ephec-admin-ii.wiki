@@ -1,4 +1,8 @@
-Noms des auteurs :  ....................................
+Noms des auteurs : - Mickaël TALIDEC
+                   - Sydney TEXIER 
+                   - Charlie AUBOURG 
+                   - Bogomir STOYANOV
+
 Date de réalisation : ....................................
 
 ## 1. Premier container
