@@ -57,6 +57,13 @@ Validation : Exécution de sudo iptables -L -v -n pour afficher les règles en d
 
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
+sudo apt install fail2ban
+
+sudo nano /etc/fail2ban/jail.local
+
+J’ai choisi uniquement de modifier le port SSH pour qu’il corresponde au port personnalisé défini précédemment. Cela permet de protéger le service SSH sans changer les autres paramètres par défaut.
+
+Validation : Redémarrage du service avec sudo systemctl restart fail2ban puis vérification avec sudo fail2ban-client status sshd pour s’assurer que le service fonctionne et surveille correctement les tentatives de connexion.
 
 ## 2. Mise en place de l'authentification SSH par clé
 
