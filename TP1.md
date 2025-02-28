@@ -1,7 +1,7 @@
-Noms des auteurs : -. Mickaël TALIDEC
-                   -. Sydney TEXIER 
-                   -. Charlie AUBOURG 
-                   -. Bogomir STOYANOV
+Noms des auteurs : - Mickaël TALIDEC
+                   - Sydney TEXIER 
+                   - Charlie AUBOURG 
+                   - Bogomir STOYANOV
 
 Date de réalisation : ....................................
 
