@@ -44,6 +44,7 @@ Validation : Tentative de connexion SSH avec root (ssh root@ip) qui doit être r
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img3.png)
 
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+
 Commande : sudo apt-get install iptables
 
 Cette commande installe iptables, un outil permettant de configurer les règles de filtrage du trafic réseau sous Linux. Il agit comme un pare-feu en autorisant ou bloquant certaines connexions en fonction des règles définies.
