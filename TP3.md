@@ -88,21 +88,28 @@ Il faut modifier une ligne dans le dossier de configuration :
 
 ```
 sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
+```
 
 Ajouter ou modifier la ligne suivante : 
 
+```
 PasswordAuthentication yes --> PasswordAuthentication no
+```
 
 Ensuite, il faut activer l'authentification par clé dans un autre fichier de configuration : 
 
+```
 sudo nano /etc/ssh/sshd_config
+```
 
 Ajouter ou modifier la ligne suivante : 
 
+```
 PubkeyAuthentication no --> PubkeyAuthentication yes
-
+```
 Enfin, redémarrer le service SSH pour appliquer les modifications : 
 
+```
 sudo systemctl restart ssh
 ```  
 ## 3.  Prise en main du VPS
