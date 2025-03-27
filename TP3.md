@@ -43,19 +43,64 @@ Validation : Tentative de connexion SSH avec root (ssh root@ip) qui doit être r
 
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img3.png)
 
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+## Configuration du Pare-feu et de la Sécurisation
 
-Commande : sudo apt-get install iptables
+### Configurer le pare-feu avec UFW
 
-Cette commande installe iptables, un outil permettant de configurer les règles de filtrage du trafic réseau sous Linux. Il agit comme un pare-feu en autorisant ou bloquant certaines connexions en fonction des règles définies.
+1. **Installation de `ufw` (Uncomplicated Firewall) :**
 
-Commande : sudo iptables -L
+   ```sh
+   sudo apt-get install ufw
+   ```
+ufw est un outil plus simple pour gérer le pare-feu, contrairement à iptables, il est plus facile à utiliser pour les configurations de base.
 
-Cette commande liste (-L) les règles de filtrage actuellement appliquées dans les différentes chaînes (INPUT, FORWARD, OUTPUT). Par défaut, si aucune règle spécifique n'est ajoutée, le trafic peut être ouvert à toutes les connexions.
+### Activer le par-feu et configuration de ce dernier : 
 
-Validation : Exécution de sudo iptables -L -v -n pour afficher les règles en détail (avec les nombres de paquets et adresses IP). Ensuite, des tests de connexion sont réalisés pour s’assurer que seules les connexions autorisées passent et que les connexions non souhaitées sont bloquées.
+Activation du pare-feu :
+```
+sudo ufw enable
+```
+Autoriser le trafic ssh via le port qu'on choisi plus haut dans le TP, Cela permet d'éviter de se bloquer lorsqu'on est hors du serveur après l'activation du pare-feu. : 
 
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+```
+sudo ufw allow 50001/tcp
+```
+On peut afficher l'état du par-feu via cette commande
+```
+sudo ufw status verbose
+```
+Aperçu d'un par-feu configuré : 
+
+```
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+50001/tcp                  ALLOW IN    Anywhere
+53/tcp                     ALLOW IN    Anywhere
+53/udp                     ALLOW IN    Anywhere
+5355                       DENY IN     Anywhere
+50001/tcp (v6)             ALLOW IN    Anywhere (v6)
+53/tcp (v6)                ALLOW IN    Anywhere (v6)
+53/udp (v6)                ALLOW IN    Anywhere (v6)
+5355 (v6)                  DENY IN     Anywhere (v6)
+
+```
+Bloquer toutes les connexions entrantes par défaut et de n’autoriser que celles nécessaires :
+```
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+```
+Recharger le par-feu : 
+
+```
+sudo ufw reload
+```
+
+# Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 sudo apt install fail2ban
 
