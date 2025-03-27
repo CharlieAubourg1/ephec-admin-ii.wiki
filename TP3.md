@@ -108,7 +108,9 @@ sudo nano /etc/fail2ban/jail.local
 
 J’ai choisi uniquement de modifier le port SSH pour qu’il corresponde au port personnalisé défini précédemment. Cela permet de protéger le service SSH sans changer les autres paramètres par défaut.
 
-Validation : Redémarrage du service avec sudo systemctl restart fail2ban puis vérification avec sudo fail2ban-client status sshd pour s’assurer que le service fonctionne et surveille correctement les tentatives de connexion.
+Validation : Redémarrage du service avec sudo systemctl restart fail2ban puis vérification avec sudo fail2ban-client status sshd et sudo systemctl status fail2ban pour s’assurer que le service fonctionne et surveille correctement les tentatives de connexion.
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img8.png)
 
 # Sécurisation et prise en main du VPS
 
