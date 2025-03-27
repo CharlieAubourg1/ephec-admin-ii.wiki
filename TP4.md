@@ -94,7 +94,7 @@ zone "l2-4.ephec-ti.be." {
 
 #### 1.2.3. Construction d’une image pour votre serveur autoritaire
 
-Fichier Dockerfile :
+Fichier `Dockerfile` :
 
 ```
 FROM ubuntu/bind9
