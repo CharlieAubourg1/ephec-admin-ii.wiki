@@ -42,8 +42,7 @@
 
 2. **Mise en production de la configuration** :  
    - Déploiement du conteneur avec `docker-compose up -d`.  
-   - Vérification du bon fonctionnement du serveur avec `dig`.  
-   - Résolution des erreurs éventuelles et ajustement des permissions.  
+   - Vérification du bon fonctionnement du serveur avec `dig`.   
 
 **Nom de domaine**  
 Le domaine utilisé dans ce TP est : `l2-4.ephec-ti.be`.  
