@@ -65,9 +65,46 @@ J’ai choisi uniquement de modifier le port SSH pour qu’il corresponde au por
 
 Validation : Redémarrage du service avec sudo systemctl restart fail2ban puis vérification avec sudo fail2ban-client status sshd pour s’assurer que le service fonctionne et surveille correctement les tentatives de connexion.
 
+# Sécurisation et prise en main du VPS
+
 ## 2. Mise en place de l'authentification SSH par clé
 
-Indiquez si cette étape est mise en place, et documentez vos commandes.  
+Pour générer une paire de clés SSH, j'ai utilisé la commande suivante :
+
+```sh
+ssh-keygen -t ed25519 -C "Prenom"
+```
+Ensuite, j'ajoute ma clé publique sur mon serveur en mettant son contenu dans le fichier authorized_keys dans le dossier .ssh
+
+### Affichage de la clé publique : 
+
+```
+cat ~/.ssh/id_ed25519.pub
+```
+
+### Désactivation de l'authentification par mot de passe : 
+
+Il faut modifier une ligne dans le dossier de configuration : 
+
+```
+sudo nano /etc/ssh/sshd_config.d/50-cloud-init.conf
+
+Ajouter ou modifier la ligne suivante : 
+
+PasswordAuthentication yes --> PasswordAuthentication no
+
+Ensuite, il faut activer l'authentification par clé dans un autre fichier de configuration : 
+
+sudo nano /etc/ssh/sshd_config
+
+Ajouter ou modifier la ligne suivante : 
+
+PubkeyAuthentication no --> PubkeyAuthentication yes
+
+Enfin, redémarrer le service SSH pour appliquer les modifications : 
+
+sudo systemctl restart ssh
+```  
 ## 3.  Prise en main du VPS
 
 Indiquez sur quel VPS un site web a été déployé. 
