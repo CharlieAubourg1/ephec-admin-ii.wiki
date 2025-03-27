@@ -12,6 +12,7 @@
 
 - Hiérarchie de répertoires :
 
+```
 .
 ├── README.md
 ├── TP3
@@ -30,7 +31,7 @@
 │       ├── l2-4.zone
 │       └── named.conf
 └── img
-
+```
 
 #### Méthode de configuration
 
