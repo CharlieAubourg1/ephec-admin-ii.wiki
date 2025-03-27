@@ -114,8 +114,40 @@ sudo systemctl restart ssh
 ```  
 ## 3.  Prise en main du VPS
 
-Indiquez sur quel VPS un site web a été déployé. 
+### Test Docker :
 
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img6.png)
 
+### Dockerfile et index.html : 
 
+Dockerfile : 
+
+```
+FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+```
+index.html : 
+
+```
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP3</title>
+  </head>
+  <body>
+    <p>Bienvenue sur le site du groupe l2-4</p>
+  </body>
+</html>
+```
+
+Le site web statique a été déployé sur l'ip suivante : 54.36.180.12
+
+docker build :
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img4.png)
+
+site web statique : 
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP3_img5.png)
 
