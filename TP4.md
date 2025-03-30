@@ -64,7 +64,6 @@ docker compose down && docker compose up --build -d (J'arrête le serveur et le 
 
 ### Nom de domaine 
 
-/ 
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
@@ -84,11 +83,74 @@ La réponse contient le flag ra (Recursion Available), ce qui signifie que le se
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+
+Interdiction de la récursion et de la mise en cache : 
+
+recursion no; → Désactive la récursion (le serveur ne résout pas les requêtes pour d’autres domaines).
+allow-query-cache { none; }; → Interdit la mise en cache.
+
+Requêtes acceptées depuis tout l’Internet : 
+
+allow-query { any; }; → Permet à n’importe quelle machine d’envoyer des requêtes.
+
+Définition du serveur comme maître de zone et interdiction du transfert de zone : 
+
+type master; → Définit le serveur comme maître de la zone.
+allow-transfer { none; }; → Désactive le transfert de zone, empêchant ainsi d’autres serveurs d’obtenir une copie des enregistrements DNS.
+
 - Pourquoi interdit-on la récursion ? 
+
+Un serveur autoritaire doit uniquement répondre aux requêtes concernant sa propre zone. Il ne doit pas agir comme un résolveur pour d’autres domaines. De plus, un serveur DNS récursif mal sécurisé peut être utilisé pour des attaques de type IP Spoofing. Donc on l'interdit pour ne répondre qu’aux requêtes pour ses propres zones et ignorer les requêtes pour d’autres domaines.
+
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
+Oui, pour permettre aux adresses IP associées à notre sous-domaine d'être résolues en noms de domaine. De plus Les zones de recherche inversée sont utilisées par certaines applications, comme NSLookup. Si aucune zone de recherche inversée n'est configurée sur le serveur vers lequel NSLookup pointe, on recevra un message d'erreur lors de l'appel de l'outil .
 
-Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+
+Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.
+
+named.conf ([Version à jour du fichier named.conf](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/TP4/configs/configFiles/named.conf)): 
+
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-4.ephec-ti.be." {
+  type master;
+  file "/etc/bind/zone/l2-4.zone";
+  allow-transfer {
+    none;
+  };
+  inline-signing yes;
+  dnssec-policy default;
+};
+```
+
+l2-4.zone ([Version à jour du fichier l2-4.zone](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/TP4/configs/configFiles/l2-4.zone)): 
+
+```
+$ORIGIN l2-4.ephec-ti.be.
+$TTL 3600
+@       IN SOA  ns.l2-4.ephec-ti.be. admin.l2-4.ephec-ti.be. (
+        2025031501  ; Numéro de série (YYYYMMDDXX)
+        3600        ; Rafraîchissement
+        1800        ; Tentatives en cas d'échec
+        604800      ; Expiration
+        86400       ; TTL minimum
+)
+
+@       IN NS    ns.l2-4.ephec-ti.be.
+ns      IN A     54.36.180.12
+www     IN CNAME ns  
+```
+
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
@@ -97,16 +159,44 @@ Faites le bilan de la validation :
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+
+Dockerfile : 
+```
+FROM ubuntu/bind9
+
+RUN mkdir -p /etc/bind/zone
+
+COPY configFiles/named.conf /etc/bind/named.conf
+COPY configFiles/l2-4.zone /etc/bind/zone/l2-4.zone
+
+RUN apt-get update && apt-get -y install nano && \
+    chown -R bind:bind /etc/bind/zone && \
+    chmod -R 770 /etc/bind/zone
+
+CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
+```
+
 - Comment avez-vous validé votre image ? 
+
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
+
+l2-4 IN NS ns.l2-4.ephec-ti.be.
+ns.l2-4 IN A 54.36.180.12
+
 - Montrez via des screenshots que la délégation fonctionne.  
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP4_img5.png)
 
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP4_img6.png)
+
 - Expliquez avec vos mots ce que signifie chaque test
+
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
 
 ## 1.5. Pour aller plus loin [facultatif]
