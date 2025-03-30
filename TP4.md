@@ -271,14 +271,14 @@ dnssec-keygen -a RSASHA256 -b 2048 -n ZONE -f KSK l2-4.ephec-ti.be
 Utiliser l'outil dnssec-dsfromkey : 
 
 ```
-dnssec-dsfromkey -2 /etc/bind/Kl2-4.ephec-ti.be.+008+57857.key
+dnssec-dsfromkey -2 /etc/bind/Kl2-4.ephec-ti.be.+008+21769.
 ```
 
 ### **Reproduisez ici votre record DS.** 
 
 Record DS : 
 ```
-l2-4.ephec-ti.be. IN DS 57857 8 2 7D29934F2FF4FDB0A508041AD78B157FBC8BCCDF342F55B3AFA5859A9919298D
+l2-4.ephec-ti.be. IN DS 21769 8 2 777073F2CE385CDEC047A90A9895A519E1F676952446CFF9CA49CAF38C9E7F68
 ```
 
 ## 2.3. Tester la sécurisation d'une zone DNS
@@ -293,7 +293,7 @@ dig +dnssec l2-4.ephec-ti.be
 ; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> +dnssec l2-4.ephec-ti.be
 ;; global options: +cmd
 ;; Got answer:
-;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4726
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 44321
 ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
 
 ;; OPT PSEUDOSECTION:
@@ -303,13 +303,13 @@ dig +dnssec l2-4.ephec-ti.be
 
 ;; AUTHORITY SECTION:
 l2-4.ephec-ti.be.       3600    IN      SOA     ns.l2-4.ephec-ti.be. admin.l2-4.ephec-ti.be. 2025032905 3600 1800 604800 86400
-l2-4.ephec-ti.be.       3600    IN      RRSIG   SOA 13 3 3600 20250413170440 20250330160440 7516 l2-4.ephec-ti.be. AUNmOpNH/dgpHQZkwkKFoctvvZT0dyfdfKKqWI8wfBo3Ad1m/ILp3aTQ +xchA9CRFyoxg4qYb5a7uOwLfTdnSw==
+l2-4.ephec-ti.be.       3600    IN      RRSIG   SOA 13 3 3600 20250413181752 20250330171752 4437 l2-4.ephec-ti.be. SPcrj/W7ApQr+jm1YLgvF8T1ErBC1xlvmc9bD9E2FV23IWZv6hYG/16c LrxrWeAcKkw0DnuVauUP34R8T0p6OQ==
 l2-4.ephec-ti.be.       3600    IN      NSEC    blog.l2-4.ephec-ti.be. NS SOA RRSIG NSEC DNSKEY TYPE65534
-l2-4.ephec-ti.be.       3600    IN      RRSIG   NSEC 13 3 3600 20250413074359 20250330160440 7516 l2-4.ephec-ti.be. /JuXL2oou3I/6L2PuXbkugdJPM8IXPAgUY8FNRly8T6gtBaCicV8a22U L/BmimETBPqmHOB8JUKPvqzuDH3t1Q==
+l2-4.ephec-ti.be.       3600    IN      RRSIG   NSEC 13 3 3600 20250413063318 20250330171752 4437 l2-4.ephec-ti.be. qJ1c/0HZKjb7O4e8OfjqQBfwX4MandoDPy5UMajZq1X/IOzV/Xc/esdo BT9rMslS23aQseAyjpD3ash0phGemw==
 
-;; Query time: 27 msec
+;; Query time: 15 msec
 ;; SERVER: 213.186.33.99#53(213.186.33.99) (UDP)
-;; WHEN: Sun Mar 30 18:03:49 UTC 2025
+;; WHEN: Sun Mar 30 18:33:17 UTC 2025
 ;; MSG SIZE  rcvd: 392
 ```
 On observe que : 
