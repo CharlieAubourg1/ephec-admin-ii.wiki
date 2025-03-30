@@ -146,9 +146,25 @@ www     IN CNAME ns
 
 
 Faites le bilan de la validation : 
-- Quelles commandes avez-vous utilisées? 
-- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
-- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
+### **Quelles commandes avez-vous utilisées?**
+
+Nous avons utilisé cette commande : 
+```
+dig @ns110.ovh.net l2-4.ephec-ti.be
+``` 
+
+### **Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+
+Code de réponse : NOERROR → Cela signifie que la requête a été traitée avec succès et qu'il n'y a pas d'erreur dans la configuration de la délégation de la zone.
+
+Section AUTHORITY : l2-4.ephec-ti.be. IN NS ns.l2-4.ephec-ti.be. → Le serveur interrogé (ns110.ovh.net) reconnaît que la zone est déléguée au serveur ns.l2-4.ephec-ti.be.
+
+Section ADDITIONAL : ns.l2-4.ephec-ti.be. IN A 54.36.180.12 → Le serveur OVH fournit également l'adresse IP associée au serveur de noms, ce qui confirme que la délégation est bien en place.
+
+Donc la délégation de la zone est correcte : OVH renvoie bien notre serveur DNS comme autorité pour l2-4.ephec-ti.be.
+
+### **Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
@@ -170,16 +186,16 @@ RUN apt-get update && apt-get -y install nano && \
 CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 ```
 
-- Comment avez-vous validé votre image ? 
+### **Comment avez-vous validé votre image ?** 
 
 ## 1.3. Délégation de la zone
 
-- Indiquez ici les deux Resource Records à transférer à la zone parente
+### **Indiquez ici les deux Resource Records à transférer à la zone parente**
 
 l2-4 IN NS ns.l2-4.ephec-ti.be.
 ns.l2-4 IN A 54.36.180.12
 
-- Montrez via des screenshots que la délégation fonctionne.  
+### **Montrez via des screenshots que la délégation fonctionne.**  
 
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP4_img5.png)
 
@@ -187,9 +203,42 @@ ns.l2-4 IN A 54.36.180.12
 
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP4_img6.png)
 
-- Expliquez avec vos mots ce que signifie chaque test
+### **Expliquez avec vos mots ce que signifie chaque test**
 
-- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+Delegation01 :
+
+Erreur : Pas assez de serveurs autoritaires (1 au lieu de 2) et pas assez d'adresses IPv4 : Le serveur de noms ns.l2-4.ephec-ti.be manque de redondance, il faudrait un second serveur.
+
+Note : Pas d'adresses IPv6 : Aucun serveur de noms avec adresse IPv6 n'est configuré. Il en faudrait au moins 2 si IPv6 est utilisé.
+
+Delegation02
+
+Info : Adresses IP uniques : Les adresses IP des serveurs de noms sont uniques et ne se dupliquent pas.
+
+Delegation03
+
+Info : Paquet de réponse valide : La taille du paquet contenant la réponse DNS est correcte (304 octets).
+
+Delegation04
+
+Info : Vérification des serveurs autoritaires : Le serveur ns.l2-4.ephec-ti.be a bien été identifié comme autoritaire.
+
+Delegation05
+
+Info : Pas de CNAME sur les serveurs de noms : Aucun serveur de noms n'utilise un alias CNAME, ce qui est correct.
+
+Delegation06
+
+Info : SOA présent : Tous les serveurs de noms retournent un enregistrement de type SOA, ce qui est standard pour une zone DNS.
+
+Delegation07
+
+Note : Serveur ns2.l2-4.ephec-ti.be non reconnu par la zone parente : Le serveur secondaire ns2.l2-4.ephec-ti.be n'est pas encore configuré correctement dans la zone parente.
+
+### **Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications.**
+
+Le test de validation a révélé plusieurs points à améliorer, notamment la redondance des serveurs de noms autoritaires. Nous avons actuellement un seul serveur de noms avec une adresse IPv4, ce qui contrevient aux bonnes pratiques qui recommandent au moins deux serveurs, et aucune adresse IPv6 n’est configurée.
+ 
 
 ## 1.5. Pour aller plus loin [facultatif]
 
@@ -198,19 +247,87 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 
 ## 2.1. Génération des clés et signature de la zone
 
-- Documentez les modifications effectuées
-- Après redémarrage de votre serveur, quels changements observez-vous? 
+Ajout des paramètres suivants dans `named.conf` :
+
+```
+inline-signing yes;
+dnssec-policy default;
+```
+
+### **Après redémarrage de votre serveur, quels changements observez-vous?**
+
+Après le redémarrage du serveur, plusieurs informations apparaissent dans les logs. Il y a notamment des messages indiquant que la zone DNS pour l2-4.ephec-ti.be est chargée avec succès. On observe également que le serveur BIND a chargé des clés DNSSEC pour la validation des zones signées.
+ 
 ## 2.2. Validation de la clé publique via la zone parente
 
-- Documentez la procédure de création du record DS
-- Reproduisez ici votre record DS. 
+### **Documentez la procédure de création du record DS**
+
+Générer la KSK dans le répertoire bind : 
+
+```
+dnssec-keygen -a RSASHA256 -b 2048 -n ZONE -f KSK l2-4.ephec-ti.be
+```
+
+Utiliser l'outil dnssec-dsfromkey : 
+
+```
+dnssec-dsfromkey -2 /etc/bind/Kl2-4.ephec-ti.be.+008+57857.key
+```
+
+### **Reproduisez ici votre record DS.** 
+
+Record DS : 
+```
+l2-4.ephec-ti.be. IN DS 57857 8 2 7D29934F2FF4FDB0A508041AD78B157FBC8BCCDF342F55B3AFA5859A9919298D
+```
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+### **Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés.**
+
+Voici le test réalisé : 
+
+```
+dig +dnssec l2-4.ephec-ti.be
+
+; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> +dnssec l2-4.ephec-ti.be
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4726
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;l2-4.ephec-ti.be.              IN      A
+
+;; AUTHORITY SECTION:
+l2-4.ephec-ti.be.       3600    IN      SOA     ns.l2-4.ephec-ti.be. admin.l2-4.ephec-ti.be. 2025032905 3600 1800 604800 86400
+l2-4.ephec-ti.be.       3600    IN      RRSIG   SOA 13 3 3600 20250413170440 20250330160440 7516 l2-4.ephec-ti.be. AUNmOpNH/dgpHQZkwkKFoctvvZT0dyfdfKKqWI8wfBo3Ad1m/ILp3aTQ +xchA9CRFyoxg4qYb5a7uOwLfTdnSw==
+l2-4.ephec-ti.be.       3600    IN      NSEC    blog.l2-4.ephec-ti.be. NS SOA RRSIG NSEC DNSKEY TYPE65534
+l2-4.ephec-ti.be.       3600    IN      RRSIG   NSEC 13 3 3600 20250413074359 20250330160440 7516 l2-4.ephec-ti.be. /JuXL2oou3I/6L2PuXbkugdJPM8IXPAgUY8FNRly8T6gtBaCicV8a22U L/BmimETBPqmHOB8JUKPvqzuDH3t1Q==
+
+;; Query time: 27 msec
+;; SERVER: 213.186.33.99#53(213.186.33.99) (UDP)
+;; WHEN: Sun Mar 30 18:03:49 UTC 2025
+;; MSG SIZE  rcvd: 392
+```
+On observe que : 
+
+- La zone DNS pour l2-4.ephec-ti.be est bien signée avec DNSSEC, comme le montre l'enregistrement RRSIG dans la section d'autorité.
+- Le domaine renvoie une signature pour l'enregistrement SOA, ce qui prouve que la zone utilise DNSSEC.
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
-- Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+### **Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?**
+
+Pour vérifier si un résolveur DNS valide DNSSEC, il est possible d'utiliser les directives suivantes dans le fichier de configuration BIND :
+
+``` 
+    dnssec-enable yes;
+    dnssec-validation auto;
+```
+Ces options permettent de s'assurer que le serveur DNS va valider les signatures DNSSEC des réponses qu’il reçoit.  
 
 # Pour aller plus loin (facultatif)
 
