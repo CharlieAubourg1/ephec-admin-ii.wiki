@@ -39,7 +39,7 @@ Les fichiers de configurations sont groupés par TP, dans leur dossier respectif
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
-Pour commit sur le repoitory, nous le faisons avec notre machine local et non depuis le VPS pour avoir nos propres noms d'utilisateurs. Donc nous transférons les dossiers/fichiers modifiés vers notre machine local pour ensuite commit depuis cette dernière via ce type de commande : 
+Les commits sont effectués depuis notre machine locale afin d'utiliser nos propres noms d'utilisateur. Le transfert des fichiers entre le VPS et la machine locale se fait via **SCP** : 
 
 ```
 scp -i /chemin/vers/ta_cle_ssh.pem utilisateur@ip_du_vps:/chemin/du/fichier /chemin/local
@@ -49,17 +49,17 @@ scp -i /chemin/vers/ta_cle_ssh.pem utilisateur@ip_du_vps:/chemin/du/fichier /che
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 
-Nous avons établis un Bind Mount sur le répertoire /etc/bind, ce qui permet de modifier les fichiers de configuration directement sur le vps. Tout ça grâce au fichier docker-compose.yml dans ./TP4/configs, où on peut trouver ces lignes :  
+Nous avons mis en place un Bind Mount sur le répertoire /etc/bind, permettant de modifier les fichiers de configuration directement sur le vps. Tout ça grâce au fichier docker-compose.yml dans ./TP4/configs, où on peut trouver ces lignes :  
 
 ```
 volumes:
       - ./configFiles/named.conf:/etc/bind/named.conf 
       - ./configFiles/l2-4.zone:/etc/bind/zone/l2-4.zone
 ```
-Les fichiers named.conf et l2-4.zone situé sur l'hôte (dans .TP4/configs/configFiles/) sont montés dans le conteneur à l'emplacement /etc/bind/named.conf et /etc/bind/zone/l2-4.zone. Toute modification de ces fichiers sur l'hôte est immédiatement reflétée dans le conteneur après un build : 
+Les fichiers named.conf et l2-4.zone situé sur l'hôte (dans .TP4/configs/configFiles/) sont montés dans le conteneur à l'emplacement /etc/bind/named.conf et /etc/bind/zone/l2-4.zone. Toute modification de ces fichiers sur l'hôte est appliquée en reconstruisant le conteneur : 
 
 ```
-docker compose down && docker compose up --build -d (J'arrête le serveur et le relance en le rebuildant en même temps pour prendre en compte toute les modifications)
+docker compose down && docker compose up --build -d 
 ```
 
 ### Nom de domaine 
@@ -82,29 +82,22 @@ La réponse contient le flag ra (Recursion Available), ce qui signifie que le se
 
 ### 1.2.2. Configuration du mode autoritaire 
 
-- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+#### **Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre?** 
 
-Interdiction de la récursion et de la mise en cache : 
+| Fonctionnalité | Instruction dans `named.conf` |
+|-----------------|--------------------------------|
+| Interdiction de la récursion et mise en cache | `recursion no;`  et `allow-query-cache { none; };` |
+| Accepter les requêtes depuis Internet | `allow-query { any; };` |
+| Serveur maître de la zone et interdiction du transfert | `type master;` et `allow-transfer { none; };` |
 
-recursion no; → Désactive la récursion (le serveur ne résout pas les requêtes pour d’autres domaines).
-allow-query-cache { none; }; → Interdit la mise en cache.
+#### **Pourquoi interdit-on la récursion ?** 
 
-Requêtes acceptées depuis tout l’Internet : 
+Un serveur autoritaire doit uniquement répondre aux requêtes concernant sa propre zone. Il ne doit pas agir comme un résolveur pour d’autres domaines. De plus, un serveur DNS récursif mal sécurisé peut être utilisé pour des attaques par IP Spoofing qui exploitent la récursion pour surcharger une cible avec du trafic DNS.
 
-allow-query { any; }; → Permet à n’importe quelle machine d’envoyer des requêtes.
 
-Définition du serveur comme maître de zone et interdiction du transfert de zone : 
+#### **Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?**  
 
-type master; → Définit le serveur comme maître de la zone.
-allow-transfer { none; }; → Désactive le transfert de zone, empêchant ainsi d’autres serveurs d’obtenir une copie des enregistrements DNS.
-
-- Pourquoi interdit-on la récursion ? 
-
-Un serveur autoritaire doit uniquement répondre aux requêtes concernant sa propre zone. Il ne doit pas agir comme un résolveur pour d’autres domaines. De plus, un serveur DNS récursif mal sécurisé peut être utilisé pour des attaques de type IP Spoofing. Donc on l'interdit pour ne répondre qu’aux requêtes pour ses propres zones et ignorer les requêtes pour d’autres domaines.
-
-- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
-
-Oui, pour permettre aux adresses IP associées à notre sous-domaine d'être résolues en noms de domaine. De plus Les zones de recherche inversée sont utilisées par certaines applications, comme NSLookup. Si aucune zone de recherche inversée n'est configurée sur le serveur vers lequel NSLookup pointe, on recevra un message d'erreur lors de l'appel de l'outil .
+Oui. Une **zone inverse** permet la résolution d'IP en noms de domaine. Elle est utile pour certaines applications (ex: `nslookup`) et aide à la validation des requêtes DNS.
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.
@@ -156,6 +149,7 @@ Faites le bilan de la validation :
 - Quelles commandes avez-vous utilisées? 
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
@@ -190,8 +184,6 @@ ns.l2-4 IN A 54.36.180.12
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP4_img5.png)
 
 ## 1.4. Validation du serveur autoritaire
-
-- Indiquez le screenshot avec l'état de validation Zonemaster
 
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP4_img6.png)
 
