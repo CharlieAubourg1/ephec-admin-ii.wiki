@@ -138,8 +138,57 @@ Aperçu sur localhost :
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ?  
 
+Tout d'abords je crée mon Dockerfile dans un dossier que j'ai nommé `configs` : 
 
+```
+FROM ubuntu/ubuntu/bind9
+COPY named.conf /etc/bind/named.conf.options
+```
+
+Et ensuite, la configuration des ports effectuée est la suivante, dans un fichier named.conf : 
+
+```
+options {
+    forwarders {
+        8.8.8.8;
+    };
+};
+```
+
+Ici, on redirige les requêtes DNS vers l'adresse ip 8.8.8.8 qui est le serveur DNS principal de Google DNS, car notre "server" actuel ne possède pas de zone, donc nous utilisons le service dns public, fournit par google.
+
+Après avoir build et lancer le conteneur : 
+
+```
+docker build -t custom_bind9 .
+docker run -d --name custom_bind9 -p 53:53/udp -p 53:53/tcp custom_bind9
+```
+
+J'obtiens ça :
+
+```
+nslookup google.com 127.0.0.1
+Serveur :   localhost
+Address:  127.0.0.1
+
+Réponse ne faisant pas autorité :
+Nom :    google.com
+Addresses:  2a00:1450:400c:c0d::8a
+          2a00:1450:400c:c0d::64
+          2a00:1450:400c:c0d::66
+          2a00:1450:400c:c0d::8b
+          142.250.110.102
+          142.250.110.101
+          142.250.110.138
+          142.250.110.139
+          142.250.110.100
+          142.250.110.113
+```
+Ici nslookup interroge bien mon serveur Bind sur 127.0.0.1. et il agit en forwarder DNS et relaie la requête à Google (8.8.8.8).
 
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte? Illustrez avec un screenshot de la capture.
+
+
+
 
 ### 4.3. Container avec script Python
