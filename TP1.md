@@ -123,24 +123,23 @@ Autre méthode plus efficace :
 Documentez ici la réalisation des exercices, via des explications et des snapshots.  
 
 ### 4.1. Démarrer un serveur Web Apache  
-Je vais sur le site → [Docker Hub - httpd](https://hub.docker.com/_/httpd) et je suis les étapes énoncées :  
+Je récupère l'image apache depuis le DockerHub et je lance deux containers, un sur le port 80 et l'autre sur le port 8080 :  
 ```sh
 docker pull httpd
+docker run -d --name apache_server -p 80:80 httpd
+docker run -d --name apache_server_8080 -p 8080:80 httpd
 ```
-Je modifie le Dockerfile :  
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/Image10.png)  
-Puis je lance ces commandes :  
-```sh
-docker build -t my-apache2 .
-docker run -dit --name my-running-app -p 8080:80 my-apache2
-```
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/Image11.png) 
-Et j’obtiens :  
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/Image12.png)
+Aperçu sur localhost : 
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/)
+
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
 1. Quelle configuration avez-vous effectuée au niveau des ports ?  
+
+
+
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte? Illustrez avec un screenshot de la capture.
 
 ### 4.3. Container avec script Python
