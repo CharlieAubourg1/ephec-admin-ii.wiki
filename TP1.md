@@ -184,7 +184,7 @@ Addresses:  2a00:1450:400c:c0d::8a
           142.250.110.100
           142.250.110.113
 ```
-Ici nslookup interroge bien mon serveur Bind sur 127.0.0.1. et il agit en forwarder DNS et relaie la requête à Google (8.8.8.8).
+Ici nslookup interroge bien mon serveur Bind sur 127.0.0.1.
 
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte? Illustrez avec un screenshot de la capture.
 
