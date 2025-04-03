@@ -16,22 +16,22 @@ Afin de s'assurer que seuls les ports strictement nécessaires sont publiés et 
 
 Pour isoler la bdd, il a fallu créer deux réseaux dans le fichier docker-compose.yml : un réseau dmz sur lequel sont connectés les conteneurs nginx et php, et un réseau db_net sur lequel sont connectés les conteneurs php et maria_db.  
   
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_image1)   
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img1)   
   
   
 Pour valider l'isolation de la base de données nous avons dû faire des 'ping' depuis les différents conteneurs vers d'autres conteneurs. En effet il fallait vérifier la connectivité entre les conteneurs nginx et php et la non connectivité entre les conteneus nginx et maria_db, puis la connectivité entre les conteneurs php et maria_db :  
   
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_image2)  
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_image3)  
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_image4)  
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img2)  
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img3)  
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img4)  
   
   
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 Afin de mettre en place le principe du moindre privilège, nous avons dû créer deux fichiers : un fichier init.sql (première image) et un fichier my-resolve.cnf (deuxième image).  
   
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_image5)  
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_image6)  
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img5)  
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img6)  
   
   
 ## 3.3.  Backup de la DB
