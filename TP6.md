@@ -8,7 +8,7 @@ La sécurisation du VPS a été effectuée selon la documentation du TP3. Afin d
   
 Afin de s'assurer que seuls les ports strictement nécessaires sont publiés et accessibles depuis l'extérieur du VPS, nous avons lancé la commande docker ps, dont le résultat ci-après nous indique que seul le port 80 est déployé :  
   
-![](https://github.com/CharlieAubourg1/ephec-admin-ii/tree/main/img/TP6_img0)  
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP6_img0.png)  
 
 # 3. Sécurisation des données
 
