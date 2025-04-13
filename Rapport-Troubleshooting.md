@@ -62,8 +62,8 @@ Or la réponse du serveur DNS est `SERVFAIL`.
 ### Correction du bug
 
 1. **Corriger la ligne dans le fichier de zone** :
-   - Le problème est le fait qu'une ligne est trop longue dans le fichier de zone et ne peut pas être correctement lu par le serveur.
-   - Découper le record `TXT` du DKIM et aussi du SPF sur plusieurs ligne
+   - Le problème vient du fait qu'une ligne est trop longue dans le fichier de zone et ne peut pas être correctement lu par le serveur.
+   - Découper le record `TXT` du DKIM et aussi du SPF sur plusieurs lignes.
 
 C'est à dire de cette forme là : 
 
@@ -96,7 +96,7 @@ mail._domainkey.l2-4.ephec-ti.be. IN TXT (
    - Résultat attendu : Le serveur doit répondre normalement avec les informations SOA.
 
 3. **Commande 2** : Utiliser Zonemaster pour vérifier la résolution DNS.
-   - Résultat attendu : Le test Zonemaster ne doit plus signaler d'erreurs critiques. (Il met une dizaines de minutes avant de signaler l'erreur `SERVFAIL` qu'on on essait de reproduire le bug)
+   - Résultat attendu : Le test Zonemaster ne doit plus signaler d'erreurs critiques. (Il met une dizaines de minutes avant de signaler l'erreur `SERVFAIL` lorsqu'on essait de reproduire le bug)
 
 #### Vérification
 
