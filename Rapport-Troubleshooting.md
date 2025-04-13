@@ -39,7 +39,7 @@ l2-4.ephec-ti.be.       3600    IN      SOA     ns.l2-4.ephec-ti.be. admin.l2-4.
 ``` 
 
 #### Résultat obtenu
-La réponse du serveur DNS est `SERVFAIL`.
+Or la réponse du serveur DNS est `SERVFAIL`.
 
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img1.png)
 
