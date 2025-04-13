@@ -117,7 +117,7 @@ L'erreur dans délégation est normal, on a établi un serveur secondaire pour l
   ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img5.png)
   Requête bien transmise. Le client envoie une requête SOA au serveur DNS (connectivité OK).
 
-- Réponse DNS avec code `SERVFAIL` :
+- Réponse DNS avec code `Serveur failure` :
   ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img6.png)
-  Le serveur reçoit la requête, mais renvoie un code d’erreur `Serveur ailure`, ce qui indique un problème dans le traitement interne de la zone.
+  Le serveur reçoit la requête, mais renvoie un code d’erreur `Serveur failure`, ce qui indique un problème dans le traitement interne de la zone.
 
