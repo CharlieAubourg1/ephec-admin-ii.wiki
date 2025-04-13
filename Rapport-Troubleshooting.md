@@ -91,15 +91,20 @@ mail._domainkey.l2-4.ephec-ti.be. IN TXT (
 
 ### Validation
 
-#### 🧪 Procédure de validation :
+#### Procédure de validation :
 1. **Commande 1** : `dig @54.36.180.12 l2-4.ephec-ti.be SOA`
    - Résultat attendu : Le serveur doit répondre normalement avec les informations SOA.
 
-2. **Commande 2** : `named-checkzone l2-4.ephec-ti.be /etc/bind/zone/l2-4.zone`
-   - Résultat attendu : Aucune erreur de syntaxe.
-
-3. **Commande 3** : Utiliser Zonemaster pour vérifier la résolution DNS.
-   - Résultat attendu : Le test Zonemaster ne doit plus signaler d'erreurs critiques.
+3. **Commande 2** : Utiliser Zonemaster pour vérifier la résolution DNS.
+   - Résultat attendu : Le test Zonemaster ne doit plus signaler d'erreurs critiques. (Il met une dizaines de minutes avant de signaler l'erreur `SERVFAIL` qu'on on essait de reproduire le bug)
 
 #### Vérification
-- Appliquez la procédure ci-dessus et confirmez, avec des captures d'écran ou le résultat des commandes, que le problème est désormais résolu.
+
+Avant : 
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img2.png)
+
+Après : 
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img4.png)
+
