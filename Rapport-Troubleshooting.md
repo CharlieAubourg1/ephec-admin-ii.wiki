@@ -8,7 +8,7 @@
 Lors de la mise en ligne de la zone `l2-4.ephec-ti.be` sur notre serveur DNS primaire, la résolution échoue avec une erreur `SERVFAIL`.
 
 #### Résultat attendu
-Lorsque l’on effectue un `dig` sur un enregistrement dans la zone (ex : `SOA`, `A`, `MX`), le serveur DNS doit répondre correctement.
+Lorsque l’on effectue un `dig` sur un enregistrement dans la zone (ex : `SOA`, `A`, `MX`), le serveur DNS doit répondre correctement avec le status `NOERROR`.
 
 exemple : 
 
