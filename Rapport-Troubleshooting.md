@@ -1,8 +1,5 @@
 ## Bug report - SERVFAIL
 
-### Titre  
-Le serveur DNS renvoie SERVFAIL sur la zone `l2-4.ephec-ti.be` à cause d’une erreur de syntaxe dans le fichier de zone.
-
 ---
 
 ### Description du bug
