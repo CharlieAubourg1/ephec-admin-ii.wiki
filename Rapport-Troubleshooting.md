@@ -108,3 +108,5 @@ Après :
 
 ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img4.png)
 
+L'erreur dans délégation est normal, on a établi un serveur secondaire pour la redondance, et ce dernier n'est pas encore enregistré dans la zone parente.
+
