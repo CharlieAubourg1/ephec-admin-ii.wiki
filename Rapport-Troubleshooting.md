@@ -81,7 +81,7 @@ mail._domainkey.l2-4.ephec-ti.be. IN TXT (
 )
 ```
 
-3. **Redémarrage de `Bind9`** :
+3. **Redémarrage du serveur dns** :
    - Après avoir corrigé la zone, redémarrez le serveur dns pour appliquer les modifications :
      ```bash
      docker restart dns 
