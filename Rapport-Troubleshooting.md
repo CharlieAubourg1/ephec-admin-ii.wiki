@@ -113,11 +113,11 @@ L'erreur dans délégation est normal, on a établi un serveur secondaire pour l
 
 #### Analyse Wireshark
 
-- Requête DNS SOA envoyée depuis le client vers le serveur : 
+- Requête DNS SOA envoyée depuis le client vers le serveur (Erreur de syntaxe toujours présente dans le fichier de zone): 
   ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img5.png)
   Requête bien transmise. Le client envoie une requête SOA au serveur DNS (connectivité OK).
 
-- Réponse DNS avec code `Serveur failure` :
+- Réponse DNS avec code `Serveur failure` (après avoir résolu l'erreur) :
   ![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/bug-report_img6.png)
   Le serveur reçoit la requête, mais renvoie un code d’erreur `Serveur failure`, ce qui indique un problème dans le traitement interne de la zone.
 
