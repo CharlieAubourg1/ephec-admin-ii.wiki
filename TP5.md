@@ -7,7 +7,7 @@ Notre infrastructure repose sur plusieurs VPS configurés selon une répartition
 La structure des fichiers est organisée de la manière suivante :
 
 - `/web/html/www/` : contient les fichiers statiques et dynamiques pour le site principal (`www.l2-4.ephec-ti.be`)
-- `/web/html/blog/` : contient les fichiers statiques pour le Virtual Host `blog.lx-y.ephec-ti.be`
+- `/web/html/blog/` : contient les fichiers statiques pour le Virtual Host `blog.l2-4.ephec-ti.be`
 - `/web/php/` : contient le Dockerfile et les scripts PHP
 - `/web/conf/nginx.conf` : fichier de configuration principal de nginx
 - `/web/docker-compose.yml` : fichier de déploiement de notre stack web
@@ -20,12 +20,12 @@ Sur le VPS, les fichiers sont placés dans le répertoire `/home/guestuser/web`
 
 ## 1.1. Configuration de base pour le premier site
 
-Le premier site (`www.lx-y.ephec-ti.be`) a été configuré dans nginx avec le bloc suivant :
+Le premier site (`www.l2-4.ephec-ti.be`) a été configuré dans nginx avec le bloc suivant :
 
 ```nginx
 server {
     listen 80;
-    server_name www.lx-y.ephec-ti.be;
+    server_name www.l2-4.ephec-ti.be;
     root /var/www/html/www/;
     index index.html;
 }
@@ -49,18 +49,18 @@ Le fichier `index.html` a été personnalisé pour afficher le numéro de groupe
 
 ## 1.2. Virtual Hosting
 
-Nous avons ajouté un second `server` block pour héberger `blog.lx-y.ephec-ti.be` :
+Nous avons ajouté un second `server` block pour héberger `blog.l2-4.ephec-ti.be` :
 
 ```nginx
 server {
     listen 80;
-    server_name blog.lx-y.ephec-ti.be;
+    server_name blog.l2-4.ephec-ti.be;
     root /var/www/html/blog/;
     index index.html;
 }
 ```
 
-Un enregistrement DNS de type **CNAME** a été ajouté pour faire pointer `blog.lx-y.ephec-ti.be` vers `www.lx-y.ephec-ti.be`.
+Un enregistrement DNS de type **CNAME** a été ajouté pour faire pointer `blog.l2-4.ephec-ti.be` vers `www.l2-4.ephec-ti.be`.
 
 ```
 blog    IN A     54.36.181.46
@@ -146,9 +146,9 @@ location ~* \.php$ {
 
 À ce stade, notre infrastructure offre :
 
-- Un site statique sur `www.lx-y.ephec-ti.be`
-- Un blog sur `blog.lx-y.ephec-ti.be`
-- Une page dynamique listant les produits WoodyToys sur `www.lx-y.ephec-ti.be/products.php`
+- Un site statique sur `www.l2-4.ephec-ti.be`
+- Un blog sur `blog.l2-4.ephec-ti.be`
+- Une page dynamique listant les produits WoodyToys sur `www.l2-4.ephec-ti.be/products.php`
 
 Tous les services sont lancés via Docker Compose. La sécurisation (TLS, gestion fine des utilisateurs DB, etc.) sera abordée dans le prochain TP.
 
