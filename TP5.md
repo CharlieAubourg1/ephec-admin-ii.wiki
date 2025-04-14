@@ -36,7 +36,7 @@ Les record pour www ont également été ajouté au serveur DNS:
 www     IN A     54.36.181.46
 www     IN AAAA  2001:41d0:302:2200::5e97
 
-``
+```
 
 Le fichier `index.html` a été personnalisé pour afficher le numéro de groupe.
 
