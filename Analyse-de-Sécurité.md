@@ -113,10 +113,12 @@ En cas de compromission ou de restriction d'accès, une documentation opération
 L’équipe configure des alertes simples via Prometheus + Alertmanager, couplées à une notification par email ou webhook (Discord, Slack, ou Mattermost gratuit). Un seuil critique déclenche une alerte visible par tous les membres de l’équipe.
 
 - **Récupération** :
+
 Objectif | Valeur | Détail
 -- | -- | --
 RPO (Recovery Point Objective) | 1 heure | Sauvegardes automatiques réalisées toutes les heures via des scripts cron. Les bases de données MariaDB, les volumes Docker et les configurations critiques sont archivées.
 RTO (Recovery Time Objective) | 3 heures | Reprise possible grâce à des scripts de restauration stockés dans un dépôt Git privé, combinés à des docker-compose ou docker stack deploy.
+
 ---
 
 ## 7. Amélioration continue
