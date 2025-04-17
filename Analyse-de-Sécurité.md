@@ -158,6 +158,9 @@ NIST National Vulnerability Database : base de données avec les CVE (failles co
 - **Utilisation** :
   - Génération de template visuel pour le site web
   - Aide sur les procédures
+  - Debug
+  - Correction syntaxique
+  - Trouver certaines commandes
 
 ---
 
