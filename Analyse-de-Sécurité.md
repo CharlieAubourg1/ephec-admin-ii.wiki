@@ -73,11 +73,11 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Firewall | VPS | Technique | UFW avec règles spécifiques | sudo ufw status verbose |
 | Chiffrement par clé | VPS | Techinque | Éviter la connexion par mot de passe pour renforcer la sécurité du VPS | Visible à la connexion |
 | Fail2ban | VPS | Technique | Sert à vérifier les fichiers de log pour détecter des activités suspectes | sudo fail2ban-cient status |
-| Gestion des users | VPS | Technique | Supprimer l'accès SSH de root et créer un user avec des droits restreints | sudo -v |
+| Gestion des users | VPS | Organisationnel | Supprimer l'accès SSH de root et créer un user avec des droits restreints | sudo -v |
 | DNSSEC | Serveur DNS | Technique | Fournir une signature cryptographique pour chaque RR | Utilisation de dig |
 | Image Docker à jour | Serveur web | Technique | S'assurer que la version de nginx est à jour et éviter le tag latest pour s'assurer d'avoir une version stable | ... |
 | Vérification des ports | Serveur web | Technique | S'assurer que seuls les ports nécessaires sont publiés et accessibles | netstat, nmap, docker ps |
-| Principe du moindre privilège | Serveur web | Technique | Ne donner que les accès minimaux requis pour que le script PHP se connecte à la BDD | ... |
+| Principe du moindre privilège | Serveur web | Organisationnel | Ne donner que les accès minimaux requis pour que le script PHP se connecte à la BDD | ... |
 | Isoler la BDD | Serveur web | Organisationnel | Créer des sous-réseaux pour isoler la BDD mais permettre la communication de celle-ci avec le conteneur PHP | ping |
 
 ---
