@@ -1,5 +1,3 @@
-# Analyse de sécurité – TP3 à TP7
-
 ## 1. Informations générales
 
 - **Nom du groupe** : `Nom_du_groupe`
