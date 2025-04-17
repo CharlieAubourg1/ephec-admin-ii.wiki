@@ -5,6 +5,7 @@ Voici une analyse de sécurité de l'ensemble de nos services configurés sur no
 ## 2. Schéma réseau et identification des biens
 
 ### 2.1 Schéma réseau
+### Sydney
 
 Infrastructure réseau : 
 
@@ -23,6 +24,7 @@ Chacun protégé par un firewall, et tous dans un cluster Docker Swarm pour l’
 Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les ports du Swarm sont 2377/TCP, 7946/TCP & UDP 4789/UDP.
 
 ### 2.2 Biens à protéger
+### Sydney
 
 | Bien                        | Type              | Description                                                             | Sensibilité (CIA)                        |
 |-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
@@ -81,6 +83,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 ## 6. Gestion des risques résiduels et plans de réaction
 
 ### 6.1 Risques résiduels
+### Sydney
 
 | Bien | Risque | Justification |
 |------|--------|----------------|
@@ -89,6 +92,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Mail | Spoofing externe | Limites de SPF/DKIM/DMARC |
 
 ### 6.2 Détection, réaction, récupération
+### Sydney
 
 - **Outils de détection** : fail2ban, journaux système, alertes Prometheus
 - **Réaction** : procédures internes, contact du responsable sécurité
