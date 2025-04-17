@@ -81,7 +81,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Isoler la BDD | Serveur web | Organisationnel | Créer des sous-réseaux pour isoler la BDD mais permettre la communication de celle-ci avec le conteneur PHP | ping |
 | HTTPS | Serveur web | Organisationnel | Obtention de certificats via OpenSSL et Let's encrypt afin de garantir la confidentialité des communications | ... |
 | Certificats TLS | Serveur mail | Organisationnel | Mettre une combinaison clé privée/certificat à disposition du serveur mail dans le répertoire /etc/letsencrypt | ... |
-| Authentification du domaine | Serveur mail | Technique | Alignement des records MX-PTR-A, SPF, DKIM, DMARC | ... |
+| Authentification du domaine | Serveur mail | Technique | Alignement des records MX-PTR-A et utilisation de SPF, DKIM, DMARC | ... |
 | Filtrage du spam | Serveur mail | Technique | SpamAssassin | ... |
 
 
