@@ -76,6 +76,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Gestion des users | VPS | Technique | Supprimer l'accès SSH de root et créer un user avec des droits restreints | sudo -v |
 | DNSSEC | Serveur DNS | Technique | Fournir une signature cryptographique pour chaque RR | Utilisation de dig |
 | Image Docker à jour | Serveur web | Technique | S'assurer que la version de nginx est à jour et éviter le tag latest pour s'assurer d'avoir une version stable | ... |
+| Vérification des ports | Server web | Technique | S'assurer que seuls les ports nécessaires sont publiés et accessibles | netstat, nmap, docker ps |
 
 ---
 
