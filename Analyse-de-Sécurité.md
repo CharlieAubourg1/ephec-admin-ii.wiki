@@ -6,7 +6,9 @@ Voici une analyse de sécurité de l'ensemble de nos services configurés sur no
 
 ### 2.1 Schéma réseau
 
-*(Insérer ici un schéma clair et lisible : hôtes, conteneurs, IP, ports, protocoles, services, etc.)*
+Infrastructure réseau : 
+
+![schema-reseau drawio(2)](https://github.com/user-attachments/assets/be5a66d7-7e66-4b4b-9203-2694153fa47a)
 
 ### 2.2 Biens à protéger
 
