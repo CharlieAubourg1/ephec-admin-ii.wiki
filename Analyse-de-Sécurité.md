@@ -40,29 +40,32 @@ Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les 
 ---
 
 ## 3. Vulnérabilités et menaces
-### Mickaël
-Pour chaque bien identifié, lister les vulnérabilités potentielles et les menaces associées.
 
-> Astuce : Utilisez la triade **Confidentialité, Intégrité, Disponibilité** pour guider l’analyse.
+Pour chaque bien identifié, lister les vulnérabilités potentielles et les menaces associées.
 
 | Bien | Vulnérabilités | Menaces potentielles | CIA affecté |
 |------|----------------|----------------------|-------------|
-| Web Server | Logiciel non à jour | Exploitation RCE | C, I |
-| DNS | Mauvaise configuration | Empoisonnement DNS | I, D |
-| Mail | Authentification faible | Spoofing / Phishing | C, I |
-| Docker Host | Ports exposés | Intrusion réseau | D |
+| Base de données utilisateurs | Injection SQL, stockage de mots de passe non chiffré, accès root encore utilisé | Vol de données, falsification du catalogue, fuite de données personnelles | C, I |
+| Service Web | Pas la dernière version de PHP/NGINX | Faille sur ancienne version, Défaçage de site , indisponibilité du site | C, I, D |
+| DNS interne (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté | Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
+| Serveur Web | Absence de renouvellement automatique TLS | Communications interceptées, Expiration non détecté | C, I |
 
 ---
 
 ## 4. Analyse des risques
-### Mickaël
+
 | # | Bien | Menace | Probabilité | Impact | Niveau de risque | Contre-mesure envisagée |
 |---|------|--------|-------------|--------|------------------|--------------------------|
-| 1 | Web | Injection SQL | Moyenne | Élevé | Élevé | Filtrage d'entrée, WAF |
-| 2 | Mail | Credential stuffing | Élevée | Élevé | Élevé | Authentification forte |
-| 3 | DNS | Détournement de cache | Faible | Élevé | Moyen | DNSSEC |
-| 4 | Docker VPS | Escalade de privilèges | Moyenne | Élevé | Élevé | Isolation des conteneurs |
-| ... | ... | ... | ... | ... | ... | ... |
+| 1 | Mail | Credential stuffing (recyclage de mots de passe) | Élevée | Élevé | Élevé | Authentification forte (SASL), Fail2Ban, mots de passe robustes |
+| 2 | Réseau Docker | Interception de trafic (MITM) entre conteneurs | Moyenne | Moyen | Moyen | Réseaux Docker segmentés, chiffrer les communications internes |
+| 3 | DNS (VPS‑DNS + NS secondaire sur WEB) | Empoisonnement de cache DNS | Faible | Élevé | Moyen | Activation de DNSSEC |
+| 4 | Web | Injection SQL | Moyenne | Élevé | Élevé | Filtrage d’entrée, pare-feu applicatif (WAF), validation côté serveur |
+| 5 | Logs système | Suppression ou altération de logs | Moyenne | Moyen | Moyen | Centralisation des logs, permissions restreintes, audit régulier |
+| 6 | Clé privée TLS | Fuite ou vol de la clé privée | Faible | Élevé | Moyen | Stockage sécurisé, permissions restrictives, renouvellement automatique TLS |
+| 7 | Base de données utilisateurs | Vol de données sensibles | Élevée | Élevé | Élevé | Chiffrement des mots de passe, utilisateurs limités, accès restreint |
+| 8 | Serveur Web (HTTPS) | Expiration du certificat TLS | Moyenne | Moyen | Moyen | Renouvellement automatique via Certbot, surveillance du certificat |
+
+
 
 ---
 
