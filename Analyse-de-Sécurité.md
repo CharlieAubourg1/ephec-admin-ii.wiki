@@ -105,11 +105,8 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 
 - **Outils utilisés** : ChatGPT (OpenAI)
 - **Utilisation** :
-  - Génération de template initial
-  - Suggestion de formulation dans les tableaux
-  - Correction orthographique finale
-- **Conversations liées** :
-  - [Lien vers conversation ChatGPT](#)
+  - Génération de template visuel pour le site web
+  - Aide sur les procédures
 
 ---
 
