@@ -145,15 +145,11 @@ On organise un scénario de crise (tabletop exercises). Par exemple : attaque DD
 
 Pour rester à jour sur les nouvelles failles de sécurité, chaque membre de l’équipe est responsable de suivre une ou deux sources fiables dans le domaine de la cybersécurité. L'idée, c’est que tout le monde se spécialise un peu sur un sujet (ex : sécurité des applications web, conteneurs Docker, protocoles réseau, etc.), ce qui permet de couvrir plus large sans que ce soit trop lourd pour une seule personne.
 
-Parmi les sources qu'on consulte régulièrement, on peut citer :
-
 CERT-FR : pour les alertes de sécurité officielles en France.
 
 OWASP Top 10 : pour comprendre les principales failles web et comment les prévenir.
 
 NIST National Vulnerability Database : base de données avec les CVE (failles connues).
-
-Blog Docker Security, GitHub Security Advisories, HackerOne, etc.
 
 ---
 
