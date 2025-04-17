@@ -137,10 +137,6 @@ Bimensuel | Vérification des certificats TLS | Les dates de validité des certi
 
 Quand on veut mettre à jour un service, on commence par tester localement sur une VM ou un VPS de test. Ensuite, un script Bash ou un Git hook nous aide à mettre à jour le déploiement une fois qu’on est sûrs que tout fonctionne. Pour éviter les bugs inattendus ou les incompatibilités, on utilise des versions fixes dans nos images Docker. On a décidé de ne jamais utiliser latest dans nos fichiers de déploiement, pour garder le contrôle sur les versions.
 
-- Simulations d'incidents internes (tabletop)
-
-On organise un scénario de crise (tabletop exercises). Par exemple : attaque DDoS, perte d’accès SSH, ou une base de données volontairement corrompue. Chaque membre joue un rôle (admin, analyste, communication) et on essaie de réagir comme si c’était réel. Après l’exercice, on rédige un petit post-mortem qu’on stocke dans un dépôt GitHub privé. On y note ce qu’on a bien fait, ce qu’on aurait pu mieux gérer, et combien de temps ça nous a pris pour résoudre le “faux” incident.
-
 - Veille OWASP / CERT-FR / NIST
 
 Pour rester à jour sur les nouvelles failles de sécurité, chaque membre de l’équipe est responsable de suivre une ou deux sources fiables dans le domaine de la cybersécurité. L'idée, c’est que tout le monde se spécialise un peu sur un sujet (ex : sécurité des applications web, conteneurs Docker, protocoles réseau, etc.), ce qui permet de couvrir plus large sans que ce soit trop lourd pour une seule personne.
