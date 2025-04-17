@@ -34,7 +34,7 @@ Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les 
 | Réseau Docker Overlay       | Logique/virtuel   | Réseau de communication interne entre les conteneurs Docker Swarm.      | C: Moyenne, I: Élevée, D: Élevée         |
 | Clé privée TLS              | Logique           | Clé privée pour le chiffrement des communications sécurisées (ex. SMTP, HTTPS). | C: Élevée, I: Moyenne, D: Faible         |
 | Logs système                | Logique/physique  | Journaux système pour la surveillance et l'audit.                        | C: Faible, I: Élevée, D: Moyenne         |
-| Conteneur Docker (ex. mail) | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).   | C: Moyenne, I: Moyenne, D: Élevée        |
+| Conteneur Docker | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).   | C: Moyenne, I: Moyenne, D: Élevée        |
 
 
 ---
