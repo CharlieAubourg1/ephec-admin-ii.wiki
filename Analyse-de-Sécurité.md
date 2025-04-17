@@ -53,9 +53,9 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 
 | Contre-mesure | Cible | Type (technique, organisationnelle, physique) | Détail de mise en œuvre | Vérification |
 |---------------|-------|---------------------------------------------|--------------------------|--------------|
-| Firewall | VPS | Technique | UFW avec règles spécifiques | Commandes pour vérifier les règles (i.e : sudo ufw status verbose) |
+| Firewall | VPS | Technique | UFW avec règles spécifiques | sudo ufw status verbose |
 | Chiffrement par clé | VPS | Techinque | Éviter la connexion par mot de passe pour renforcer la sécurité du VPS | Visible à la connexion |
-| Fail2ban | VPS | Technique | Sert à vérifier les fichiers de log pour détecter des activités suspectes | Commandes pour vérifier la fonctionnalité (i.e : sudo fail2ban-cient status) |
+| Fail2ban | VPS | Technique | Sert à vérifier les fichiers de log pour détecter des activités suspectes | sudo fail2ban-cient status |
 | Gestion des users | VPS | Technique | Supprimer l'accès SSH de root et créer un user avec des droits restreints | sudo -v |
 
 ---
