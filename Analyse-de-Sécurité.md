@@ -79,6 +79,10 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Vérification des ports | Serveur web | Technique | S'assurer que seuls les ports nécessaires sont publiés et accessibles | netstat, nmap, docker ps |
 | Principe du moindre privilège | Serveur web | Organisationnel | Ne donner que les accès minimaux requis pour que le script PHP se connecte à la BDD | ... |
 | Isoler la BDD | Serveur web | Organisationnel | Créer des sous-réseaux pour isoler la BDD mais permettre la communication de celle-ci avec le conteneur PHP | ping |
+| HTTPS | Serveur web | Organisationnel | Obtention de certificats via OpenSSL et Let's encrypt afin de garantir la confidentialité des communications | ... |
+| Certificats TLS | Serveur mail | Organisationnel | Mettre une combinaison clé privée/certificat à disposition du serveur mail dans le répertoire /etc/letsencrypt | ... |
+| | | | |
+| Filtrage du spam | Serveur mail | Technique | SpamAssassin | ... |
 
 ---
 
