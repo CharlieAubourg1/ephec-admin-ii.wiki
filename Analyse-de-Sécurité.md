@@ -83,6 +83,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Certificats TLS | Serveur mail | Organisationnel | Mettre une combinaison clé privée/certificat à disposition du serveur mail dans le répertoire /etc/letsencrypt | ... |
 | | | | |
 | Filtrage du spam | Serveur mail | Technique | SpamAssassin | ... |
+| Authentification du domaine | Serveur mail | Technique | Alignement des records MX-PTR-A, SPF, DKIM, DMARC | ... |
 
 ---
 
