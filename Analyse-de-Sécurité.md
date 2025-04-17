@@ -91,20 +91,32 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 
 ### 6.1 Risques résiduels
 
-| Bien | Risque | Justification |
-|------|--------|----------------|
-| Web | Attaque zero-day | Aucun patch disponible |
-| VPS | Panne matérielle | VPS externe, dépendant du fournisseur |
-| Mail | Spoofing externe | Limites de SPF/DKIM/DMARC |
+Bien | Risque | Justification
+-- | -- | --
+Web | Attaque zero-day | Une vulnérabilité critique non encore découverte pourrait affecter NGINX, PHP ou un plugin. Aucune mesure ne peut protéger contre une attaque 0-day tant qu'aucun correctif n’est disponible.
+VPS | Panne matérielle | Les VPS étant hébergés chez un fournisseur tiers (OVH), nous restons dépendants de leur infrastructure physique, en cas de défaillance grave ou de panne réseau globale.
+Mail | Spoofing externe | Bien que SPF, DKIM et DMARC soient configurés, certaines failles dans les serveurs destinataires ou une mauvaise propagation DNS peuvent toujours permettre des attaques d’usurpation.
+DNS | DDoS sur le service DNS | Même avec DNSSEC, une attaque par saturation pourrait rendre le service indisponible.
+Cluster Docker | Bug dans l'orchestrateur Docker Swarm | Une mauvaise configuration ou une faille de Docker Swarm peut provoquer une instabilité généralisée ou une coupure de service sur les 3 VPS.
 
 ### 6.2 Détection, réaction, récupération
 
-- **Outils de détection** : fail2ban, journaux système, alertes Prometheus
-- **Réaction** : procédures internes, contact du responsable sécurité
-- **Récupération** :
-  - RPO : 1h (sauvegardes horaires)
-  - RTO : 3h (procédure de restauration automatisée)
+Outil / Méthode | Cible | Détail
+-- | -- | --
+fail2ban | VPS (SSH, mail, web) | Surveillance active des logs, bannissement automatique sur activité suspecte
+Journaux système | Tous services | Analyse régulière des fichiers syslog, auth.log, mail.log, etc.
+Prometheus / Grafana | VPS et conteneurs Docker | Suivi des métriques système, alertes sur charge CPU, réseau, mémoire
 
+- **Réaction** :
+En cas de compromission ou de restriction d'accès, une documentation opérationnelle d’urgence est conservée dans un gestionnaire de mots de passe sécurisé. Cette documentation inclut les étapes de récupération, les coordonnées des administrateurs clés, et les commandes critiques à exécuter.
+
+L’équipe configure des alertes simples via Prometheus + Alertmanager, couplées à une notification par email ou webhook (Discord, Slack, ou Mattermost gratuit). Un seuil critique déclenche une alerte visible par tous les membres de l’équipe.
+
+- **Récupération** :
+Objectif | Valeur | Détail
+-- | -- | --
+RPO (Recovery Point Objective) | 1 heure | Sauvegardes automatiques réalisées toutes les heures via des scripts cron. Les bases de données MariaDB, les volumes Docker et les configurations critiques sont archivées.
+RTO (Recovery Time Objective) | 3 heures | Reprise possible grâce à des scripts de restauration stockés dans un dépôt Git privé, combinés à des docker-compose ou docker stack deploy.
 ---
 
 ## 7. Amélioration continue
