@@ -51,9 +51,9 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 
 | Contre-mesure | Cible | Type (technique, organisationnelle, physique) | Détail de mise en œuvre | Vérification |
 |---------------|-------|---------------------------------------------|--------------------------|--------------|
-| Firewall applicatif | Web | Technique | NGINX avec règles spécifiques | Logs + test d'injection |
-| 2FA | Mail | Organisationnelle | Mail server avec OTP | Tests utilisateurs |
-| Isolation réseau | Docker | Technique | Bridge Docker avec règles iptables | Nmap + tests d’accès |
+| Firewall | VPS | Technique | UFW avec règles spécifiques | Commandes pour vérifier les règles (i.e : sudo ufw status verbose) |
+| Chiffrement par clé | VPS | Techinque | Éviter la connexion par mot de passe pour renforcer la sécurité du VPS | Visible à la connexion |
+| Fail2ban | VPS | Technique | Sert à vérifier les fichiers de log pour détecter des activités suspectes | Commandes pour vérifier la fonctionnalité (i.e : sudo fail2ban-cient status) |
 | Monitoring | VPS | Technique | Fail2ban, auditd | Alertes automatisées |
 
 ---
