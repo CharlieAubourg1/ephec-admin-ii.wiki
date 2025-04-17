@@ -1,106 +1,102 @@
-## 1. Informations générales
+## 1. Introduction
 
-- **Nom du groupe** : `Nom_du_groupe`
-- **Étudiants** :
-  - Nom Prénom (GitHub : @username)
-  - Nom Prénom (GitHub : @username)
-  - ...
-- **Date de soumission** : 18 avril 2025
-- **Version** : 1.0
 
----
-
-## 2. Schéma réseau et biens à protéger
+## 2. Schéma réseau et identification des biens
 
 ### 2.1 Schéma réseau
 
-*(Insérer ici un schéma réseau clair et lisible, utilisant les conventions vues au cours. Identifiez les hôtes, les conteneurs, les IPs, les ports, etc.)*
-
-> *Le schéma peut être généré avec un outil comme draw.io ou Lucidchart, puis exporté au format image.*
+*(Insérer ici un schéma clair et lisible : hôtes, conteneurs, IP, ports, protocoles, services, etc.)*
 
 ### 2.2 Biens à protéger
 
-| Bien | Description | Justification de la protection |
-|------|-------------|-------------------------------|
-| Ex : Base de données clients | Contient des données personnelles | Respect RGPD, confidentialité |
-| ...  | ...         | ...                           |
+| Bien | Type | Description | Sensibilité (CIA) |
+|------|------|-------------|-------------------|
+| Base de données utilisateurs | Logique | Données personnelles stockées | C: Élevée, I: Moyenne, D: Moyenne |
+| Service Web | Service | Accès public à l'application | C: Moyenne, I: Élevée, D: Élevée |
+| DNS interne | Service | Résolution de noms pour les services internes | C: Faible, I: Élevée, D: Moyenne |
+| VPS (Docker Host) | Physique/virtuel | Hôte des conteneurs applicatifs | C: Moyenne, I: Moyenne, D: Élevée |
+| ... | ... | ... | ... |
 
 ---
 
-## 3. Analyse de sécurité par service
+## 3. Vulnérabilités et menaces
 
-### 3.1 Hôtes Docker (VPS)
+Pour chaque bien identifié, lister les vulnérabilités potentielles et les menaces associées.
 
-- **Description du service**
-- **Risques identifiés**
-- **Mesures de sécurité mises en place**
-- **Évaluation des mesures**
-- **Axes d’amélioration**
+> Astuce : Utilisez la triade **Confidentialité, Intégrité, Disponibilité** pour guider l’analyse.
 
----
-
-### 3.2 Service DNS
-
-- **Description du service**
-- **Risques identifiés**
-- **Mesures de sécurité mises en place**
-- **Évaluation des mesures**
-- **Axes d’amélioration**
+| Bien | Vulnérabilités | Menaces potentielles | CIA affecté |
+|------|----------------|----------------------|-------------|
+| Web Server | Logiciel non à jour | Exploitation RCE | C, I |
+| DNS | Mauvaise configuration | Empoisonnement DNS | I, D |
+| Mail | Authentification faible | Spoofing / Phishing | C, I |
+| Docker Host | Ports exposés | Intrusion réseau | D |
 
 ---
 
-### 3.3 Service Web
+## 4. Analyse des risques
 
-- **Description du service**
-- **Risques identifiés**
-- **Mesures de sécurité mises en place**
-- **Évaluation des mesures**
-- **Axes d’amélioration**
-
----
-
-### 3.4 Service Mail
-
-- **Description du service**
-- **Risques identifiés**
-- **Mesures de sécurité mises en place**
-- **Évaluation des mesures**
-- **Axes d’amélioration**
+| # | Bien | Menace | Probabilité | Impact | Niveau de risque | Contre-mesure envisagée |
+|---|------|--------|-------------|--------|------------------|--------------------------|
+| 1 | Web | Injection SQL | Moyenne | Élevé | Élevé | Filtrage d'entrée, WAF |
+| 2 | Mail | Credential stuffing | Élevée | Élevé | Élevé | Authentification forte |
+| 3 | DNS | Détournement de cache | Faible | Élevé | Moyen | DNSSEC |
+| 4 | Docker VPS | Escalade de privilèges | Moyenne | Élevé | Élevé | Isolation des conteneurs |
+| ... | ... | ... | ... | ... | ... | ... |
 
 ---
 
-## 4. Synthèse de l’analyse
+## 5. Contre-mesures mises en place
 
-- **Points forts**
-- **Faiblesses détectées**
-- **Priorités d’amélioration à court/moyen terme**
-
----
-
-## 5. Historique de contribution
-
-| Étudiant | Type de contribution | Lien vers l'édition ou le commit |
-|----------|----------------------|----------------------------------|
-| Nom Prénom | Rédaction section DNS | [Lien GitHub](#) |
-| Nom Prénom | Schéma réseau | [Lien GitHub](#) |
+| Contre-mesure | Cible | Type (technique, organisationnelle, physique) | Détail de mise en œuvre | Vérification |
+|---------------|-------|---------------------------------------------|--------------------------|--------------|
+| Firewall applicatif | Web | Technique | NGINX avec règles spécifiques | Logs + test d'injection |
+| 2FA | Mail | Organisationnelle | Mail server avec OTP | Tests utilisateurs |
+| Isolation réseau | Docker | Technique | Bridge Docker avec règles iptables | Nmap + tests d’accès |
+| Monitoring | VPS | Technique | Fail2ban, auditd | Alertes automatisées |
 
 ---
 
-## 6. Usage d’une intelligence artificielle
+## 6. Gestion des risques résiduels et plans de réaction
 
-> *Cette section est obligatoire si une IA (comme ChatGPT, Copilot, etc.) a été utilisée.*
+### 6.1 Risques résiduels
 
-- **Outils utilisés** : (ex : ChatGPT, Grammarly, etc.)
-- **Rôle de l’IA** : (ex : correction orthographique, génération de brouillons, etc.)
-- **Lien vers les conversations (si applicable)** : [Lien](#)
+| Bien | Risque | Justification |
+|------|--------|----------------|
+| Web | Attaque zero-day | Aucun patch disponible |
+| VPS | Panne matérielle | VPS externe, dépendant du fournisseur |
+| Mail | Spoofing externe | Limites de SPF/DKIM/DMARC |
+
+### 6.2 Détection, réaction, récupération
+
+- **Outils de détection** : fail2ban, journaux système, alertes Prometheus
+- **Réaction** : procédures internes, contact du responsable sécurité
+- **Récupération** :
+  - RPO : 1h (sauvegardes horaires)
+  - RTO : 3h (procédure de restauration automatisée)
 
 ---
 
-## 7. Annexes
+## 7. Amélioration continue
 
-- Fichiers de configuration
-- Logs pertinents (anonymisés si besoin)
-- Captures d'écran
-- Sources et références éventuelles
+- Revues mensuelles de la configuration
+- Mises à jour régulières documentées
+- Simulations d'incidents internes (tabletop)
+- Veille OWASP / CERT-FR / NIST
 
 ---
+
+---
+
+## 8. Utilisation d’intelligence artificielle
+
+- **Outils utilisés** : ChatGPT (OpenAI)
+- **Utilisation** :
+  - Génération de template initial
+  - Suggestion de formulation dans les tableaux
+  - Correction orthographique finale
+- **Conversations liées** :
+  - [Lien vers conversation ChatGPT](#)
+
+---
+
