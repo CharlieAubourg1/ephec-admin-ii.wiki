@@ -21,7 +21,7 @@ Voici une analyse de sécurité de l'ensemble de nos services configurés sur no
 ---
 
 ## 3. Vulnérabilités et menaces
-##Mickaël
+###Mickaël
 Pour chaque bien identifié, lister les vulnérabilités potentielles et les menaces associées.
 
 > Astuce : Utilisez la triade **Confidentialité, Intégrité, Disponibilité** pour guider l’analyse.
@@ -36,7 +36,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 ---
 
 ## 4. Analyse des risques
-##Mickaël
+###Mickaël
 | # | Bien | Menace | Probabilité | Impact | Niveau de risque | Contre-mesure envisagée |
 |---|------|--------|-------------|--------|------------------|--------------------------|
 | 1 | Web | Injection SQL | Moyenne | Élevé | Élevé | Filtrage d'entrée, WAF |
