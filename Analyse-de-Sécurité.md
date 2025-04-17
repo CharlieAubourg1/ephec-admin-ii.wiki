@@ -74,7 +74,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Chiffrement par clé | VPS | Techinque | Éviter la connexion par mot de passe pour renforcer la sécurité du VPS | Visible à la connexion |
 | Fail2ban | VPS | Technique | Sert à vérifier les fichiers de log pour détecter des activités suspectes | sudo fail2ban-cient status |
 | Gestion des users | VPS | Technique | Supprimer l'accès SSH de root et créer un user avec des droits restreints | sudo -v |
-| DNSSEC | Serveur DNS | Technique | ... | Utilisation de dig |
+| DNSSEC | Serveur DNS | Technique | Fournir une signature cryptographique pour chaque RR | Utilisation de dig |
 
 ---
 
