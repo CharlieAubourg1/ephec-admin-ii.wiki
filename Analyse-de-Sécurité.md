@@ -26,11 +26,11 @@ Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les 
 
 | Bien                        | Type              | Description                                                             | Sensibilité (CIA)                        |
 |-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
-| Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données MySQL/MariaDB.   | C: Élevée, I: Élevée, D: Moyenne         |
+| Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données (MariaDB).   | C: Élevée, I: Élevée, D: Moyenne         |
 | Service Web                 | Service           | Application web exposée au public (NGINX avec PHP, base de données).    | C: Moyenne, I: Élevée, D: Élevée         |
 | DNS interne                 | Service           | Serveur DNS primaire et secondaire pour la résolution de noms internes. | C: Faible, I: Élevée, D: Moyenne         |
 | VPS (Docker Host)           | Physique/virtuel  | Hôte des conteneurs Docker pour les services Web, Mail, DNS, etc.       | C: Moyenne, I: Moyenne, D: Élevée        |
-| Serveur Mail                | Service           | Serveur de messagerie (Postfix, Dovecot, Rspamd, ClamAV, etc.).         | C: Moyenne, I: Élevée, D: Élevée         |
+| Serveur Mail                | Service           | Serveur de messagerie         | C: Moyenne, I: Élevée, D: Élevée         |
 | Réseau Docker Overlay       | Logique/virtuel   | Réseau de communication interne entre les conteneurs Docker Swarm.      | C: Moyenne, I: Élevée, D: Élevée         |
 | Clé privée TLS              | Logique           | Clé privée pour le chiffrement des communications sécurisées (ex. SMTP, HTTPS). | C: Élevée, I: Moyenne, D: Faible         |
 | Logs système                | Logique/physique  | Journaux système pour la surveillance et l'audit.                        | C: Faible, I: Élevée, D: Moyenne         |
