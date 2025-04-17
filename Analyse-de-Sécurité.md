@@ -24,13 +24,20 @@ Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les 
 
 ### 2.2 Biens à protéger
 
-| Bien | Type | Description | Sensibilité (CIA) |
-|------|------|-------------|-------------------|
-| Base de données utilisateurs | Logique | Données personnelles stockées | C: Élevée, I: Moyenne, D: Moyenne |
-| Service Web | Service | Accès public à l'application | C: Moyenne, I: Élevée, D: Élevée |
-| DNS interne | Service | Résolution de noms pour les services internes | C: Faible, I: Élevée, D: Moyenne |
-| VPS (Docker Host) | Physique/virtuel | Hôte des conteneurs applicatifs | C: Moyenne, I: Moyenne, D: Élevée |
-| ... | ... | ... | ... |
+### 2.2 Biens à protéger
+
+| Bien                        | Type              | Description                                                             | Sensibilité (CIA)                        |
+|-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
+| Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données MySQL/MariaDB.   | C: Élevée, I: Élevée, D: Moyenne         |
+| Service Web                 | Service           | Application web exposée au public (NGINX avec PHP, base de données).    | C: Moyenne, I: Élevée, D: Élevée         |
+| DNS interne                 | Service           | Serveur DNS primaire et secondaire pour la résolution de noms internes. | C: Faible, I: Élevée, D: Moyenne         |
+| VPS (Docker Host)           | Physique/virtuel  | Hôte des conteneurs Docker pour les services Web, Mail, DNS, etc.       | C: Moyenne, I: Moyenne, D: Élevée        |
+| Serveur Mail                | Service           | Serveur de messagerie (Postfix, Dovecot, Rspamd, ClamAV, etc.).         | C: Moyenne, I: Élevée, D: Élevée         |
+| Réseau Docker Overlay       | Logique/virtuel   | Réseau de communication interne entre les conteneurs Docker Swarm.      | C: Moyenne, I: Élevée, D: Élevée         |
+| Clé privée TLS              | Logique           | Clé privée pour le chiffrement des communications sécurisées (ex. SMTP, HTTPS). | C: Élevée, I: Moyenne, D: Faible         |
+| Logs système                | Logique/physique  | Journaux système pour la surveillance et l'audit.                        | C: Faible, I: Élevée, D: Moyenne         |
+| Conteneur Docker (ex. mail) | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).   | C: Moyenne, I: Moyenne, D: Élevée        |
+
 
 ---
 
@@ -69,7 +76,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 | Chiffrement par clé | VPS | Techinque | Éviter la connexion par mot de passe pour renforcer la sécurité du VPS | Visible à la connexion |
 | Fail2ban | VPS | Technique | Sert à vérifier les fichiers de log pour détecter des activités suspectes | sudo fail2ban-cient status |
 | Gestion des users | VPS | Technique | Supprimer l'accès SSH de root et créer un user avec des droits restreints | sudo -v |
-| DNSSEC | Serveur DNS | Technique | Fournir une signature cryptographique pour chaque RR | Utilisation de dig |
+| DNSSEC | Serveur DNS | Technique | ... | Utilisation de dig |
 
 ---
 
