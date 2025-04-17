@@ -24,8 +24,6 @@ Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les 
 
 ### 2.2 Biens à protéger
 
-### 2.2 Biens à protéger
-
 | Bien                        | Type              | Description                                                             | Sensibilité (CIA)                        |
 |-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
 | Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données MySQL/MariaDB.   | C: Élevée, I: Élevée, D: Moyenne         |
