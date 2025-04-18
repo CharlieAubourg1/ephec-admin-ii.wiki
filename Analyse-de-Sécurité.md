@@ -24,7 +24,7 @@ Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les 
 
 ### 2.2 Biens à protéger
 
-| Bien                        | Type              | Description                                                             | Sensibilité (CID)                        |
+| Bien                        | Type              | Description                                                             | Sensibilité (CIA)                        |
 |-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
 | Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données (MariaDB).   | C: Élevée, I: Élevée, D: Moyenne         |
 | Service Web                 | Service           | Application web exposée au public (NGINX avec PHP, base de données).    | C: Moyenne, I: Élevée, D: Élevée         |
@@ -47,7 +47,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 |------|----------------|----------------------|-------------|
 | Base de données utilisateurs | Injection SQL, stockage de mots de passe non chiffré, accès root encore utilisé | Vol de données, falsification du catalogue, fuite de données personnelles | C, I |
 | Service Web | Pas la dernière version de PHP/NGINX | Faille sur ancienne version, Défaçage de site , indisponibilité du site | C, I, D |
-| DNS interne (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté | Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
+| DNS interne (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté (enregistrement DS dans la zone parente manquante| Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
 | Serveur Web | Absence de renouvellement automatique TLS | Communications interceptées, Expiration non détecté | C, I |
 
 ---
@@ -58,7 +58,7 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 |---|------|--------|-------------|--------|------------------|--------------------------|
 | 1 | Mail | Credential stuffing (recyclage de mots de passe) | Élevée | Élevé | Élevé | Authentification forte (SASL), Fail2Ban, mots de passe robustes |
 | 2 | Réseau Docker | Interception de trafic (MITM) entre conteneurs | Moyenne | Moyen | Moyen | Réseaux Docker segmentés, chiffrer les communications internes |
-| 3 | DNS (VPS‑DNS + NS secondaire sur WEB) | Empoisonnement de cache DNS | Faible | Élevé | Moyen | Activation de DNSSEC |
+| 3 | DNS (VPS‑DNS + NS secondaire sur WEB) | Empoisonnement de cache DNS | Faible | Élevé | Moyen | Activation de DNSSEC (enregistrement DS )dans la zone parente manquane|
 | 4 | Web | Injection SQL | Moyenne | Élevé | Élevé | Filtrage d’entrée, pare-feu applicatif (WAF), validation côté serveur |
 | 5 | Logs système | Suppression ou altération de logs | Moyenne | Moyen | Moyen | Centralisation des logs, permissions restreintes, audit régulier |
 | 6 | Clé privée TLS | Fuite ou vol de la clé privée | Faible | Élevé | Moyen | Stockage sécurisé, permissions restrictives, renouvellement automatique TLS |
