@@ -47,8 +47,8 @@ Pour chaque bien identifié, lister les vulnérabilités potentielles et les men
 |------|----------------|----------------------|-------------|
 | Base de données utilisateurs | Injection SQL, stockage de mots de passe non chiffré, accès root encore utilisé | Vol de données, falsification du catalogue, fuite de données personnelles | C, I |
 | Service Web | Pas la dernière version de PHP/NGINX | Faille sur ancienne version, Défaçage de site , indisponibilité du site | C, I, D |
-| DNS interne (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté (enregistrement DS dans la zone parente manquante| Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
-| Serveur Web | Absence de renouvellement automatique TLS | Communications interceptées, Expiration non détecté | C, I |
+| DNS interne (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté (enregistrement DS dans la zone parente manquante)| Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
+| Serveur Web | Absence de renouvellement automatique TLS | Communications interceptées, Expiration non détectée | C, I |
 
 ---
 
