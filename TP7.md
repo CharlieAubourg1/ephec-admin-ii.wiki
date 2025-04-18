@@ -1,5 +1,7 @@
 # TP7 : Sécurisation du service mail
 
+Noms des auteurs : AUBOURG, TEXIER, STOYANOV, TALIDEC
+
 # Introduction
 
 Ce document présente la mise en place et la sécurisation complète de notre service mail utilisant Docker-Mailserver. La solution intègre le chiffrement TLS, l'authentification du domaine (SPF/DKIM/DMARC) et le filtrage du spam pour créer un système de messagerie robuste et prêt pour la production.
