@@ -30,10 +30,10 @@ SPAMASSASSIN_SPAM_TO_INBOX=1
 
 docker exec mailserver /bin/sh -c "echo 'Test technique' | mail -s 'Validation' user@l2-4.ephec-ti.be"
 
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii 
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP7_img0.png)
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
 
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP7_img1.png)
 
 ### Réponses aux questions
 
@@ -85,7 +85,7 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A
  
-iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP7_img2.png)
 Documentez et commentez le résultat MXToolbox de cette étape.  
 ### 2.2.2. SPF
 SPF permet d’indiquer quelles adresses IP sont autorisées à envoyer des mails pour un domaine donné. Cela aide à empêcher l’usurpation d’identité.
@@ -94,10 +94,11 @@ debian@vps-5c723a4d:~$ dig TXT l2-4.ephec-ti.be +short
 
 - Documentez et commentez le résultat MXToolbox de cette étape.
 
- iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP7_img3.png)
 
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
- iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.
+
+![](https://github.com/CharlieAubourg1/ephec-admin-ii/blob/main/img/TP7_img4.png)
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM.
