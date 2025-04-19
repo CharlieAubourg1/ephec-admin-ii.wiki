@@ -8,7 +8,7 @@ Voici une analyse de sécurité de l'ensemble de nos services configurés sur no
 
 Infrastructure réseau : 
 
-![schema-reseau drawio(2)](https://github.com/user-attachments/assets/be5a66d7-7e66-4b4b-9203-2694153fa47a)
+![schema-reseau drawio(5)](https://github.com/user-attachments/assets/1eb845bf-f938-4bea-aeb4-cfef9792a996)
 
 #### Description : 
 
@@ -19,8 +19,6 @@ Chacun protégé par un firewall, et tous dans un cluster Docker Swarm pour l’
 - VPS‑DNS : IPv4 54.36.180.12, IPv6 2001:41d0:302:2200::5e72
 - VPS‑WEB : IPv4 54.36.181.46, IPv6 2001:41d0:302:2200::5e97
 - VPS‑MAIL : IPv4 54.36.182.213, IPv6 2001:41d0:302:2200::5e6e
-
-Le cluster Docker Swarm regroupe les trois VPS en tant que nœuds managers. Les ports du Swarm sont 2377/TCP, 7946/TCP & UDP 4789/UDP.
 
 ### 2.2 Biens à protéger
 
