@@ -80,21 +80,6 @@ La commande renvoie un token d’invitation que l’on peut utiliser sur les aut
 docker swarm join --token <token> 54.36.180.12:2377
 ```
 
-
-### Gestion des rôles
-
-- Pour promouvoir un noeuds en `manager` :
-
-```bash
-docker node promote <hostname>
-```
-
-- Pour le rétrograder en `worker` :
-
-```bash
-docker node demote <hostname>
-```
-
 ### Commandes utiles
 
 ![TP8_img6](https://github.com/user-attachments/assets/5c4a9e96-a31b-4db7-9b59-dba755c93979)
