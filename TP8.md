@@ -16,7 +16,7 @@ COPY ./index.html /usr/share/nginx/html/
 
 Nous avons testé cette image localement sur le VPS-DNS (`54.36.180.12`) avec :
 
-```bash
+```
 docker run -d -p 8080:80 mrnobody0/nginx:1.25.4
 ```
 
@@ -29,7 +29,7 @@ L’accès à l’adresse `http://54.36.180.12:8080` confirme que la page est bi
 
 Pour publier l’image, nous avons utilisé les commandes suivantes :
 
-```bash
+```
 docker login
 docker tag <image_id> mrnobody0/nginx:1.25.4
 docker push mrnobody0/nginx:1.25.4
@@ -70,13 +70,13 @@ Nous avons renommé nos VPS pour plus de clarté avec la commande --> ```sudo ho
 
 Sur VPS-DNS :
 
-```bash
+```
 docker swarm init
 ```
 
 La commande renvoie un token d’invitation que l’on peut utiliser sur les autres noeuds :
 
-```bash
+```
 docker swarm join --token <token> 54.36.180.12:2377
 ```
 
@@ -84,17 +84,19 @@ docker swarm join --token <token> 54.36.180.12:2377
 
 ![TP8_img6](https://github.com/user-attachments/assets/5c4a9e96-a31b-4db7-9b59-dba755c93979)
 
+```
 docker node ls --> Voir les noeuds et leur statut
 docker node inspect --> Infos détaillées sur un noeud
 docker node update --> Modifier les labels ou rôles
 docker node promote/demote --> Change le type d'un noeud (Manager/Worker))
 docker node rm --> Retirer un noeud du cluster
+```
 
 ### Déploiement initial
 
 Nous avons déployé un service simple :
 
-```bash
+```
 docker service create --name demo_web -p 8080:80 mrnobody0/nginx:1.25.4
 ```
 Le service peut être exécuté sur **n'importe quel noeud** du cluster. Il est automatiquement redéployé si un noeud tombe.
