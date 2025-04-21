@@ -123,7 +123,7 @@ Pour vérifier si le Round Robin est mis en place, nous pouvons utiliser cette c
   
 ![TP8_img17](https://github.com/user-attachments/assets/6e9e16cf-497a-40f8-9f74-4db5f4d3c2d6)
 
-Et si nous faisons cette commande (```dig www.l2-4.ephec-ti.be +short```) plusieurs fois, nous pouvons observé que une alternance dans les IP retournées.
+Et si nous faisons cette commande (```dig www.l2-4.ephec-ti.be +short```) plusieurs fois, nous pouvons observé que les IPs retournées s'alternent.
 
 # 4. Pour aller plus loin
 
