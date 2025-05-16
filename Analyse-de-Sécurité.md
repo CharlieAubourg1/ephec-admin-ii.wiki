@@ -30,21 +30,23 @@ Enfin le VPS-MAIL héberge le serveur mail (mail.l2-4.ephec-ti.be).
 
 ### 2.2 Biens à protéger
 
-Notre infrastructure comporte plusieurs biens à protéger, c'est à dire des éléments qui sont essentiels au bon fonctionnement de notre système et qui peuvent contenir des données sensibles (BDD, clés privées, logs, etc.). 
+Notre infrastructure comporte plusieurs biens à protéger, c'est à dire des éléments qui sont essentiels au bon fonctionnement de notre système et qui peuvent contenir des données sensibles (BDD, clés privées, etc.). 
 
 Ici nous évaluons chaque bien selon les critères CID (Confidentialité Intégrité Disponibilité) afin d'établir le niveau de sensibilité des biens et leur priorité dans notre infrastructure en matière de sécurité.
 
-| Bien                        | Type              | Description                                                             | Sensibilité (CID)                        |
-|-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
-| Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données (MariaDB).   | C: Élevée, I: Élevée, D: Moyenne         |
-| Service Web                 | Service           | Application web exposée au public (NGINX avec PHP, base de données).    | C: Moyenne, I: Élevée, D: Élevée         |
-| DNS interne                 | Service           | Serveur DNS primaire et secondaire pour la résolution de noms internes. | C: Faible, I: Élevée, D: Moyenne         |
-| VPS (Docker Host)           | Physique/virtuel  | Hôte des conteneurs Docker pour les services Web, Mail, DNS, etc.       | C: Moyenne, I: Moyenne, D: Élevée        |
-| Serveur Mail                | Service           | Serveur de messagerie         | C: Moyenne, I: Élevée, D: Élevée         |
-| Réseau Docker Overlay       | Logique/virtuel   | Réseau de communication interne entre les conteneurs Docker Swarm.      | C: Moyenne, I: Élevée, D: Élevée         |
-| Clé privée TLS              | Logique           | Clé privée pour le chiffrement des communications sécurisées (ex. SMTP, HTTPS). | C: Élevée, I: Moyenne, D: Faible         |
-| Logs système                | Logique/physique  | Journaux système pour la surveillance et l'audit.                        | C: Faible, I: Élevée, D: Moyenne         |
-| Conteneur Docker | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).   | C: Moyenne, I: Moyenne, D: Élevée        |
+| Bien                        | Type              | Description                                                                     | Sensibilité (CID)                        |
+|-----------------------------|-------------------|---------------------------------------------------------------------------------|------------------------------------------|
+| Base de données             | Logique           | Données personnelles stockées dans la base de données dans MariaDB.             | C: Élevée, I: Élevée, D: Moyenne         |
+| MariaDB	              | Service	          | Système de gestion de base de données utilisé par le serveur Web.    	    | C: Moyenne, I: Élevée, D: Moyenne        |
+| Service Web (Nginx + PHP)   | Service           | Application web exposée au public, traitant des requêtes HTTPS.                 | C: Moyenne, I: Élevée, D: Élevée         |
+| Serveur DNS (BIND)          | Service           | Fournit la résolution de noms de domaines.                                      | C: Faible, I: Élevée, D: Moyenne         |
+| Serveur Mail                | Service           | Serveur de messagerie, Gère l’envoi et la réception de mails.                   | C: Moyenne, I: Élevée, D: Élevée         |
+| Clé privée TLS              | Logique           | Clé privée pour le chiffrement TLS (HTTPS, SMTP).                               | C: Élevée, I: Moyenne, D: Faible         |
+| Logs système                | Logique/physique  | Journaux de fonctionnement des services et du système.                          | C: Faible, I: Élevée, D: Moyenne         |
+| Conteneur Docker            | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).          | C: Moyenne, I: Moyenne, D: Élevée        |
+| VPS-DNS                     | Physique/virtuel  | Serveur hébergeant le DNS primaire.                                             | C: Faible, I: Moyenne, D: Moyenne        |
+| VPS-WEB                     | Physique/virtuel  | Serveur hébergeant le site Web, PHP, MariaDB, DNS secondaire.                   | C: Moyenne, I: Moyenne, D: Élevée        |
+| VPS-MAIL                    | Physique/virtuel  | Serveur dédié à la gestion mails.                                               | C: Moyenne, I: Moyenne, D: Élevée        | 
 
 
 ---
