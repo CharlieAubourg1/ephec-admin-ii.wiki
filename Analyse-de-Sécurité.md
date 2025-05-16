@@ -174,7 +174,7 @@ NIST National Vulnerability Database : base de données avec les CVE (failles co
 
 - **Outils utilisés** : ChatGPT (OpenAI)
 - **Utilisation** :
-  - Génération de template visuel pour le site web
+  - Génération du template markdown : https://chatgpt.com/share/68276b2b-f1ac-8007-8862-adef5dad7423  
   - Aide sur les procédures
   - Debug
   - Correction syntaxique
