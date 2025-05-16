@@ -14,11 +14,19 @@ Infrastructure réseau :
 
 Notre environnement se compose de trois VPS (le quatrième n'est pas encore utilisé). Un pour le DNS, un pour le Web et un pour la messagerie
 
-Chacun protégé par un firewall, les adresses IP sont les suivantes :
+Chacun protégé par un pare-feu, les adresses IP sont les suivantes :
 
 - VPS‑DNS : IPv4 54.36.180.12, IPv6 2001:41d0:302:2200::5e72
 - VPS‑WEB : IPv4 54.36.181.46, IPv6 2001:41d0:302:2200::5e97
 - VPS‑MAIL : IPv4 54.36.182.213, IPv6 2001:41d0:302:2200::5e6e
+
+Le VPS-DNS héberge le serveur DNS primaire (ns.l2-4.ephec-ti.be), dont les ports exposés sont 53/TCP et UDP. 
+
+Comme nous pouvons le voir dans le schéma, ce dernier transfert sa zone vers un serveur DNS secondaire (VPS-WEB) grâce au transfert AXFR (type de transaction DNS). Le VPS-WEB héberge une DMZ dans laquelle nous pouvons trouver un serveur web NGINX (www.l2-4.ephec-ti.be et blog.l2-4.ephec-ti.be). Du code PHP est exécuté dans ce serveur et une base de donnée MairiaDB est connecté via un réseau docker isolé (db_net).
+
+Ce réseau est uniquement réservé aux communications entre PHP et MariaDB, NGINX est exclu pour empêcher un accès réseau immédiat à la DB en cas de compromission du serveur web.
+
+Enfin le VPS-MAIL héberge le serveur mail (mail.l2-4.ephec-ti.be).
 
 ### 2.2 Biens à protéger
 
