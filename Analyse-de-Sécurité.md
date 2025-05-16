@@ -40,7 +40,7 @@ Ici nous évaluons chaque bien selon les critères CID (Confidentialité Intégr
 | MariaDB	              | Service	          | Système de gestion de base de données utilisé par le serveur Web.    	    | C: Moyenne, I: Élevée, D: Moyenne        |
 | Service Web (Nginx + PHP)   | Service           | Application web exposée au public, traitant des requêtes HTTPS.                 | C: Moyenne, I: Élevée, D: Élevée         |
 | Serveur DNS (BIND)          | Service           | Fournit la résolution de noms de domaines.                                      | C: Faible, I: Élevée, D: Moyenne         |
-| Serveur Mail                | Service           | Serveur de messagerie, Gère l’envoi et la réception de mails.                   | C: Moyenne, I: Élevée, D: Élevée         |
+| Serveur Mail                | Service           | Serveur de messagerie, gère l’envoi et la réception de mails.                   | C: Moyenne, I: Élevée, D: Élevée         |
 | Clé privée TLS              | Logique           | Clé privée pour le chiffrement TLS (HTTPS, SMTP).                               | C: Élevée, I: Moyenne, D: Faible         |
 | Logs système                | Logique/physique  | Journaux de fonctionnement des services et du système.                          | C: Faible, I: Élevée, D: Moyenne         |
 | Conteneur Docker            | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).          | C: Moyenne, I: Moyenne, D: Élevée        |
@@ -53,14 +53,20 @@ Ici nous évaluons chaque bien selon les critères CID (Confidentialité Intégr
 
 ## 3. Vulnérabilités et menaces
 
-Pour chaque bien identifié, lister les vulnérabilités potentielles et les menaces associées.
+Pour chaque bien identifié, nous listons les vulnérabilités potentielles et les menaces associées. 
+Le tableau ci-dessous associe à chaque bien ses principales vulnérabilités, les menaces exploitant ces failles et enfin, les composants CID affectés en fonction des menaces potentielles.
 
 | Bien | Vulnérabilités | Menaces potentielles | CIA affecté |
 |------|----------------|----------------------|-------------|
 | Base de données utilisateurs | Injection SQL, stockage de mots de passe non chiffré, accès root encore utilisé | Vol de données, falsification du catalogue, fuite de données personnelles | C, I |
 | Service Web | Pas la dernière version de PHP/NGINX | Faille sur ancienne version, Défaçage de site , indisponibilité du site | C, I, D |
-| DNS interne (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté (enregistrement DS dans la zone parente manquante)| Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
+| Serveur DNS (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté (enregistrement DS dans la zone parente manquante)| Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
 | Serveur Web | Absence de renouvellement automatique TLS | Communications interceptées, Expiration non détectée | C, I |
+| Clé privée TLS | Stockage non sécurisé, absence de rotation automatique                         | Fuite de la clé, interception de communications chiffrées (HTTPS, SMTP) | C, I |
+| Conteneur Docker | Images non à jour, droits root, absence de contrôle de signature d’image | Conteneur compromis, possibilité qu'un acteur malveillant obtiennne un accès élevé, attaque sur l’hôte Docker | I, D |
+| Logs système | Journaux non protégés, logs manipulables | Suppression ou falsification de traces d’attaque, difficulté de détection après attaque | I, D |
+| Serveur Mail | SPF/DKIM/DMARC mal configurés, ports mal sécurisés | Spoofing, phishing, interception ou vol de courriels | C, I, D |
+| VPS (WEB, MAIL, DNS) | Aucun pare-feu, mauvaise gestion des droits SSH, pas de segmentation réseau | Compromission totale du serveur, exfiltration de données  | C, I, D     |
 
 ---
 
