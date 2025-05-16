@@ -1,6 +1,6 @@
 ## 1. Introduction
 
-Voici une analyse de sécurité de l'ensemble de nos services configurés sur nos VPS. Nous avons déployé plusieurs services notamment un serveur DNS, la configuration de plusieurs services web ainsi qu'un serveur mail. Dans ce rapport, nous analyserons en détail la sécurité de chacun de ces services.
+Voici une analyse de sécurité de l'ensemble de nos services configurés sur nos VPS. Nous avons déployé plusieurs services notamment un serveur DNS (primaire et secondaire), la configuration de plusieurs services web ainsi qu'un serveur mail. Dans ce rapport, nous analyserons en détail la sécurité de chacun de ces services.
 
 ## 2. Schéma réseau et identification des biens
 
@@ -14,7 +14,7 @@ Infrastructure réseau :
 
 Notre environnement se compose de trois VPS (le quatrième n'est pas encore utilisé). Un pour le DNS, un pour le Web et un pour la messagerie
 
-Chacun protégé par un firewall, et tous dans un cluster Docker Swarm pour l’orchestration des conteneurs. Les adresses IP sont les suivantes :
+Chacun protégé par un firewall, les adresses IP sont les suivantes :
 
 - VPS‑DNS : IPv4 54.36.180.12, IPv6 2001:41d0:302:2200::5e72
 - VPS‑WEB : IPv4 54.36.181.46, IPv6 2001:41d0:302:2200::5e97
