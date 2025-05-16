@@ -30,6 +30,10 @@ Enfin le VPS-MAIL héberge le serveur mail (mail.l2-4.ephec-ti.be).
 
 ### 2.2 Biens à protéger
 
+Notre infrastructure comporte plusieurs biens à protéger, c'est à dire des éléments qui sont essentiels au bon fonctionnement de notre système et qui peuvent contenir des données sensibles (BDD, clés privées, logs, etc.). 
+
+Ici nous évaluons chaque bien selon les critères CID (Confidentialité Intégrité Disponibilité) afin d'établir le niveau de sensibilité des biens et leur priorité dans notre infrastructure en matière de sécurité.
+
 | Bien                        | Type              | Description                                                             | Sensibilité (CID)                        |
 |-----------------------------|-------------------|-------------------------------------------------------------------------|------------------------------------------|
 | Base de données utilisateurs | Logique           | Données personnelles stockées dans la base de données (MariaDB).   | C: Élevée, I: Élevée, D: Moyenne         |
