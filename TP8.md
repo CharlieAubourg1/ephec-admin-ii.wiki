@@ -185,11 +185,11 @@ VPS-MAIL : Héberge le serveur mail (mail.l2-4.ephec-ti.be).
 
 ### Déploiement dans le swarm
 
-Pour déployé sur le swarm et avoir une haute disponibilité dans la majorité des services, il ne suffit pas de mettre les services dans le swarm et mettre un replicas 3 pour le service web par exemple.
+Pour assurer une haute disponibilité, il ne suffit pas d'utiliser replicas: 3. Il faut aussi s’assurer que les fichiers de configuration (ex. nginx.conf, certificats, fichiers PHP) soient accessibles sur tous les nœuds du cluster.
 
-Si nous faisons ça, nous auront une erreur principal lorsque le VPS-WEB tombe en panne. Le service web ne fonctionnera plus car les autres noeuds : VPS-DNS et VPS-MAIL, n'ont pas les configurations nécessaires pour héberger le site web et donc d'assurer de la redondance. Donc au lieu de mettre manuellement toute les configurations sur chaque VPS (ce qui n'est pas efficace en cas de mis à jours de services), nous avons utilisé une méthodes permettant d'avoir un dossier partagé entre les 3 VPS.
+Pour éviter de dupliquer les fichiers manuellement sur chaque VPS, nous utilisons NFS (Network File System) pour partager un répertoire commun entre tous les VPS.
 
-Nous utilison `NFS (Network File System)`. C'est un protocole de partage de fichiers qui permet à plusieurs machines d’accéder à des répertoires distants comme s’ils étaient locaux. Concrètement, un serveur NFS (souvent appelé exportateur) met à disposition un dossier (ex. /mnt/swarm-configs). Cela facilite la centralisation des fichiers de configuration ou des volumes de données dans des environnements distribués comme Docker Swarm. NFS est particulièrement utile pour garantir la cohérence des fichiers entre différents nœuds du cluster, car tous accèdent au même dossier partagé, en temps réel, sans duplication.
+NFS est un protocole de partage de fichiers qui permet à plusieurs machines d’accéder à des répertoires distants comme s’ils étaient locaux. Concrètement, un serveur NFS (souvent appelé exportateur) met à disposition un dossier (ex. /mnt/swarm-configs). Cela facilite la centralisation des fichiers de configuration ou des volumes de données dans des environnements distribués comme Docker Swarm. NFS est particulièrement utile pour garantir la cohérence des fichiers entre différents nœuds du cluster, car tous accèdent au même dossier partagé, en temps réel, sans duplication.
 
 #### Installation et configuration du serveur NFS
 
@@ -233,7 +233,7 @@ Et sur VPS-WEB ou VPS-MAIL, on devrait voir le fichier créé :
 ls /mnt/swarm-configs
 ```
 
-Maintenant Nous pouvons déployer un service dans le swarm en assurant sa haute disponibilité par exemple le service web : 
+Nous pouvons déployer un service dans le swarm en assurant sa haute disponibilité par exemple le service web : 
 
 Copie de l'arborescense du VPS-WEB dans le dossier partagé : 
 
@@ -247,7 +247,7 @@ cp -r ~/web/my-resolve.cnf /mnt/swarm-configs/web/mariadb/
 cp -r ~/web/init.sql /mnt/swarm-configs/web/mariadb/
 ```
 
-Maintenant on a : 
+Nous avons maintenant : 
 
 ```
 /mnt/swarm-configs/web$
@@ -282,9 +282,9 @@ Avec `docker service ls` nous pouvons vérifier si nos services tournent correct
 
 ![image](https://github.com/user-attachments/assets/cce4d7a0-b7c5-457e-9d97-6e809824ba69)
 
-Nous pouvons tester la redondance avec certaines commandes : 
+Et tester la redondance avec certaines commandes : 
 
 Exemple : 
 `docker node update --availability drain VPS-WEB` --> Cela rend indisponible le noeud VPS-WEB (simule une panne)
 
-Et pour vérifier si tout fonctionne toujours, il suffit de regarder dans les logs avec des commandes comme `docker service ps woodytoys_nginx`, ou juste regarder directement dans le navigateur si le site web est toujours fonctionnel.
+Pour vérifier si tout fonctionne, il suffit de regarder dans les logs avec des commandes comme `docker service ps woodytoys_nginx`, ou juste regarder directement dans le navigateur si le site web est toujours fonctionnel.
