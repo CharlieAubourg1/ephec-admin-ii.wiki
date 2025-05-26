@@ -224,7 +224,7 @@ sudo exportfs -rav
 sudo systemctl restart nfs-kernel-server
 ```
 
-Maintenant on peut vérifier si le dossier partagé est fonctionnel en créant un fichier test depuis un autre VPS que VPS-WEB, par example VPS-DNS : 
+Maintenant on peut vérifier si le dossier partagé est fonctionnel en créant un fichier test depuis un autre VPS que VPS-WEB, par exemple VPS-DNS : 
 
 ```
 touch /mnt/swarm-configs/test-from-dns.txt
