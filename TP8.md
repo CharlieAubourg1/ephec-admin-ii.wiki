@@ -134,7 +134,7 @@ Documentez vos recherches, manipulations et conclusions sur les trois points d'a
 
 ## 4.3 Woodytoys
 
-### Configuration avant ke swarm
+### Configuration avant le swarm
 
 Suite à la réalisation de cet exercice, nous avons voulu déployé les services woodytoys sur le swarm créé depuis VPS-DNS. Avant notre configuration était la suivante : 
 
