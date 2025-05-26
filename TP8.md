@@ -243,11 +243,11 @@ Copie des l'arborescense de configuration du VPS-WEB dans le dossier partagé :
 On crée un dossier "web" dans /mnt/swarm-configs puis on copie toutes les configurations
 
 ```
-cp -r ~/web/nginx.conf /mnt/swarm-configs/nginx/
-cp -r ~/web/certificate /mnt/swarm-configs/nginx/
-cp -r ~/web/www /mnt/swarm-configs/php/
-cp -r ~/web/my-resolve.cnf /mnt/swarm-configs/mariadb/
-cp -r ~/web/init.sql /mnt/swarm-configs/mariadb/
+cp -r ~/web/nginx.conf /mnt/swarm-configs/web/nginx/
+cp -r ~/web/certificate /mnt/swarm-configs/web/nginx/
+cp -r ~/web/www /mnt/swarm-configs/web/php/
+cp -r ~/web/my-resolve.cnf /mnt/swarm-configs/web/mariadb/
+cp -r ~/web/init.sql /mnt/swarm-configs/web/mariadb/
 ```
 
 Maintenant on a : 
