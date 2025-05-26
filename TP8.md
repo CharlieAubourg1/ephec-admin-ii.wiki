@@ -238,7 +238,7 @@ ls /mnt/swarm-configs
 
 Maintenant Nous pouvons déployer un service dans le swarm en assurant sa haute disponibilité par exemple le service web : 
 
-Copie des l'arborescense de configuration du VPS-WEB dans le dossier partagé : 
+Copie de l'arborescense du VPS-WEB dans le dossier partagé : 
 
 On crée un dossier "web" dans /mnt/swarm-configs puis on copie toutes les configurations
 
@@ -276,7 +276,7 @@ Maintenant on a :
         └── products.php
 ```
 
-On modifie le docker-compose.yml pour le déployer dans le swarm (changement des chemins de fichiers, ajout des réplicas, etc.) : 
+On modifie le docker-compose.yml pour le déployer dans le swarm (changement des chemins de fichiers, ajout des réplicas, etc.) et ensuite nous pouvons déployer notre service dans le swarm : 
 
 ```
 docker stack deploy -c docker-compose.yml woodytoys
