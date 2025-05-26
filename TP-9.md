@@ -129,5 +129,5 @@ Inconvénients 👎 :
 - Complexité de mise en place et de gestion 
 
 Particularité : 
--On peut configurer un load balancer ou une logique applicative pour diriger les lectures vers les slaves et les écritures vers le master. 
+- On peut configurer un load balancer ou une logique applicative pour diriger les lectures vers les slaves et les écritures vers le master. 
 
