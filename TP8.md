@@ -128,9 +128,6 @@ Et si nous faisons cette commande (```dig www.l2-4.ephec-ti.be +short```) plusie
 # 4. Pour aller plus loin
 
 Documentez vos recherches, manipulations et conclusions sur les trois points d'approfondissement proposés si vous les avez réalisés.  
-## 4.1. Sécurité
-
-## 4.2. Configuration (et secrets)
 
 ## 4.3 Woodytoys
 
