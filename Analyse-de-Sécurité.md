@@ -201,7 +201,7 @@ Cette section présente les vulnérabilités que nous avons identifiés et qui s
 
 ### 1. Transfert de zone DNS non autorisé 
 
-Une des contres-mesures misent en place se situe dans la configuration du fichier named.conf, pour restreindre le transfert de zone (AXFR) il faut déterminer les adresses ip qui ont accès à cette, dans notre cas, le VPS-WEB (serveur DNS secondaire) : 
+Une des contres-mesures misent en place se situe dans la configuration du fichier named.conf, pour restreindre le transfert de zone (AXFR) il faut déterminer les adresses ip qui ont accès à cette zone, dans notre cas, le VPS-WEB (serveur DNS secondaire) : 
 
 Avec cette ligne on autorise seulement cette adresse ip à accèder à la zone 
 
