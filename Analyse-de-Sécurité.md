@@ -288,7 +288,7 @@ Les conteneurs dockers sont exécutés avec des utilisateurs non-root afin de li
 
 ### 6.1 Risques résiduels
 
-Malgrès tout cela il risque encore des risques. En effet, pour le risque : HTTPS sans certificat valide
+Malgrès tout cela il nous reste encore des risques résiduels pour lequel il existe des solutions que nous allons mettre en place prochainement
 
 Nous utilisons un renouvellement manuel qui n'est pas le plus adapté. Nous avons correctement utilisés Let's encrypt cependant ce renouvellement n'est pas encore automatisé. C'est une des prochaines choses à faire pour éviter l'expiration de notre certificat sans s'en rendre compte.
 
