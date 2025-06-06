@@ -339,7 +339,8 @@ Bimensuel | Vérification des certificats TLS | Les dates de validité des certi
 
 Pour éviter les bugs inattendus ou les incompatibilités, on utilise des versions fixes dans nos images Docker. On a décidé de rarement utiliser les versions latest dans nos fichiers de déploiement, pour garder le contrôle sur les versions.
 
-Pour rester à jour sur les nouvelles failles de sécurité, chaque membre de l’équipe est responsable de suivre une ou deux sources fiables dans le domaine de la cybersécurité. L'idée, c’est que tout le monde se spécialise un peu sur un sujet (ex : sécurité des applications web, conteneurs Docker, protocoles réseau, etc.), ce qui permet de couvrir plus large sans que ce soit trop lourd pour une seule personne.
+Pour rester à jour sur les nouvelles failles de sécurité, chaque membre de l’équipe est responsable de suivre son VPS est de le mettre à jour continuellement
+De plus nous avons décidé de nous renseigner sur des plateformes qui recense les dernières failles connues afin d'améliorer la sécurité du réseau :
 
 CERT-FR : pour les alertes de sécurité officielles en France.
 
