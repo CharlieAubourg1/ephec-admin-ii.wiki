@@ -28,7 +28,7 @@ Ce réseau est uniquement réservé aux communications entre PHP et MariaDB, NGI
 
 Enfin le VPS-MAIL héberge le serveur mail (mail.l2-4.ephec-ti.be).
 
-### 2.2 Biens à protéger
+### 2.2 Identification des biens
 
 L'identification des biens est essentiel pour organiser efficacement l'analyse des risques. Elle permet ici de recenser l'ensemble des éléments critiques de notre infrastructure woodytoys qu'ils soient matériels, logiciels, informationnels ou immatériels. Il faut protéger ces bien contre les menaces car leur compromission pourrait affecter l'accessibilité et la confidentialité des données.
  
@@ -75,26 +75,96 @@ Toutes ces données demande une attention particulière en fonction de leur nive
 
 Pour finir il y a certains bien qui ne sont pas technique mais qui restent tout aussi important. A notre échelle ils sont moindres mais à l'échelle d'une entreprise qui proposerait ces services cela pourrait comprendre une perte d'image et de réputations auprès des utilisateurs, des problèmes de conformités avec la réglementation RGPD qui impose un niveau de protection des données ou bien encore la continuité des services car les services DNS MAIL et WEB sont indispensable au fonctionnement d'une entreprise.
 
-
----
-
 ## 3. Vulnérabilités et menaces
 
-Pour chaque bien identifié, nous listons les vulnérabilités potentielles et les menaces associées. 
-Le tableau ci-dessous associe à chaque bien ses principales vulnérabilités, les menaces exploitant ces failles et enfin, les composants CID affectés en fonction des menaces potentielles.
+Cette section présente les vulnérabilités que nous avons identifiés et qui sont liés au bien que nous avons cités précédemment elle est structurée selon 3 axes : la confidentialité, l'intégrité et la disponibilité. L'objectif est de mettre en évidence les faiblesses qui pourraient être exploitées sur les vps.
 
-| Bien | Vulnérabilités | Menaces potentielles | CIA affecté |
-|------|----------------|----------------------|-------------|
-| Base de données utilisateurs | Injection SQL, stockage de mots de passe non chiffré, accès root encore utilisé | Vol de données, falsification du catalogue, fuite de données personnelles | C, I |
-| Service Web | Pas la dernière version de PHP/NGINX | Faille sur ancienne version, Défaçage de site , indisponibilité du site | C, I, D |
-| Serveur DNS (VPS‑DNS + NS secondaire sur VPS‑WEB) | DNSSEC non implémenté (enregistrement DS dans la zone parente manquante)| Falsification de résolution DNS, attaque de type cache poisoning, Spoofing | I, D |
-| Serveur Web | Absence de renouvellement automatique TLS | Communications interceptées, Expiration non détectée | C, I |
-| Clé privée TLS | Stockage non sécurisé, absence de rotation automatique                         | Fuite de la clé, interception de communications chiffrées (HTTPS, SMTP) | C, I |
-| Conteneur Docker | Images non à jour, droits root, absence de contrôle de signature d’image | Conteneur compromis, possibilité qu'un acteur malveillant obtiennne un accès élevé, attaque sur l’hôte Docker | I, D |
-| Logs système | Journaux non protégés, logs manipulables | Suppression ou falsification de traces d’attaque, difficulté de détection après attaque | I, D |
-| Serveur Mail | SPF/DKIM/DMARC mal configurés, ports mal sécurisés | Spoofing, phishing, interception ou vol de courriels | C, I, D |
-| VPS (WEB, MAIL, DNS) | Aucun pare-feu, mauvaise gestion des droits SSH, pas de segmentation réseau | Compromission totale du serveur, exfiltration de données  | C, I, D     |
 
+### 3.1 Service DNS
+
+#### 3.1.1 Confidentialité
+- Transferts de zone non autorisés
+- Sniffing DNS : les requêtes DNS non chiffrées peuvent être interceptée-
+- Fuites d'informations dans les enregistrements
+
+#### 3.1.2 Intégrité
+- DNS cache poisoning
+- Zone non signée ou mal signée en DNSSEC
+- Modification non autorisée des zones DNS
+
+#### 3.1.3 Disponibilité
+- Attaques DOS sur le service DNS
+- Absence de monitoring ou d’alertes
+- Défaillance de synchronisation entre primaire et secondaire
+
+
+### 4.2 Service Web
+
+#### 4.2.1 Confidentialité
+- HTTPS fonctionne mais pas de certificat valide
+- Accès non autorisé à la base de données
+- Logs d'erreurs concernant des données sensibles
+
+#### 4.2.2 Intégrité
+- Renouvellement des certificats TLS
+- Droits excessif sur la base de donnée/utilisation de root
+- Injections SQL sur MariaDB
+- FAilles XSS
+
+#### 4.2.3 Disponibilité
+- Attaques DDOS
+- Pas de limite sur la taille des uploads 
+- absence de mise en cache
+- Problèmes de scalability lors de pics de trafic
+
+### 3.3 Service Mail
+
+#### 3.3.1 Confidentialité
+- Interception d'emails non chiffrés
+- Accès non autorisé aux comptes
+- Stockage non sécurisé des mails
+
+### 3.3.2 Intégrité
+- email spoofing
+- Mauvaise configuration (SPF,DKIM,DMARC)
+- Falsification de journaux de logs
+
+### 3.3.3 Disponibilité
+- Attaque DDOS
+- Blocage du serveur si perçu comme spammeur 
+- Erreur lors de la configuration des ports
+
+
+### 3.4 VPS
+
+#### 3.4.1 Confidentialité
+- Accès SSH vulnérable
+- Pare-feu mal configuré
+- Comptes utilisateurs trop permissifs
+
+#### 3.4.2 Intégrité
+- Système d'exploitation pas à jour
+- Logs modifiables ou supprimable
+- Manipulation directe sans validation (yes/no)
+
+#### 3.4.3 Disponibilité
+- Ressources systèmes limitées (RAM, CPU)
+- Attaque DDOS
+- Aucun système de backup configuré
+
+### 3.5 Docker 
+
+#### 3.5.1 Confidentialité
+- Mot de passe ou tokens définis en clair dans les fichiers docker-compose.yml
+- Utilisation d'image non vérifiées 
+
+#### 3.5.2 Intégrité 
+- Image docker obsolète ou non maintenues
+- Conteneurs exécutés avec droit root
+
+#### 3.5.3
+- Aucune limitation des ressources sur un containeur
+- Conflits de ports
 ---
 
 ## 4. Analyse des risques
