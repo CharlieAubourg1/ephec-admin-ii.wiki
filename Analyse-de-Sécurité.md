@@ -330,7 +330,7 @@ Fréquence | Activité | Détail
 Mensuel | Vérification des règles UFW, des ports ouverts, et du comportement de Fail2ban | Les règles de pare-feu sont revues à l’aide de ufw status et les logs Fail2ban analysés avec fail2ban-client status.
 Bimensuel | Vérification des certificats TLS | Les dates de validité des certificats Let’s Encrypt sont vérifiées manuellement (pour plus d'optimisation il faut automatisé le renouvellement des certificats)
 
-- Mises à jour régulières
+### Mises à jour régulières
 
 Pour éviter les bugs inattendus ou les incompatibilités, on utilise des versions fixes dans nos images Docker. On a décidé de rarement utiliser les versions latest dans nos fichiers de déploiement, pour garder le contrôle sur les versions.
 
@@ -349,7 +349,6 @@ NIST National Vulnerability Database : base de données avec les CVE (failles co
 - **Outils utilisés** : ChatGPT (OpenAI)
 - **Utilisation** :
   - Génération du template markdown : https://chatgpt.com/share/68276b2b-f1ac-8007-8862-adef5dad7423 
-  - Justification des critères CID : https://chatgpt.com/share/68276d93-bea8-8007-a0ac-98ad8de714a9 
   - Aide sur les procédures
   - Debug
   - Correction syntaxique
