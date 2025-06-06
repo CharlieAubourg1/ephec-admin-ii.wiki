@@ -30,23 +30,50 @@ Enfin le VPS-MAIL héberge le serveur mail (mail.l2-4.ephec-ti.be).
 
 ### 2.2 Biens à protéger
 
-Notre infrastructure comporte plusieurs biens à protéger, c'est à dire des éléments qui sont essentiels au bon fonctionnement de notre système et qui peuvent contenir des données sensibles (BDD, clés privées, etc.). 
+L'identification des biens est essentiel pour organiser efficacement l'analyse des risques. Elle permet ici de recenser l'ensemble des éléments critiques de notre infrastructure woodytoys qu'ils soient matériels, logiciels, informationnels ou immatériels. Il faut protéger ces bien contre les menaces car leur compromission pourrait affecter l'accessibilité et la confidentialité des données.
+ 
+#### 2.2.1 Biens matériels et infrastructure
 
-Ici nous évaluons chaque bien selon les critères CID (Confidentialité Intégrité Disponibilité) afin d'établir le niveau de sensibilité des biens et leur priorité dans notre infrastructure en matière de sécurité.
+Notre infrastructure repose sur 3 VPS distincts, hébergés chez OVH. Il constitue la base de nos services et représente donc un bien critique. Leur bonne configuration leur mise à jour régulière.
 
-| Bien                        | Type              | Description                                                                     | Sensibilité (CID)                        |
-|-----------------------------|-------------------|---------------------------------------------------------------------------------|------------------------------------------|
-| Base de données             | Logique           | Données personnelles stockées dans la base de données dans MariaDB.             | C: Élevée, I: Élevée, D: Moyenne         |
-| MariaDB	              | Service	          | Système de gestion de base de données utilisé par le serveur Web.    	    | C: Moyenne, I: Élevée, D: Moyenne        |
-| Service Web (Nginx + PHP)   | Service           | Application web exposée au public, traitant des requêtes HTTPS.                 | C: Moyenne, I: Élevée, D: Élevée         |
-| Serveur DNS (BIND)          | Service           | Fournit la résolution de noms de domaines.                                      | C: Faible, I: Élevée, D: Moyenne         |
-| Serveur Mail                | Service           | Serveur de messagerie, gère l’envoi et la réception de mails.                   | C: Moyenne, I: Élevée, D: Élevée         |
-| Clé privée TLS              | Logique           | Clé privée pour le chiffrement TLS (HTTPS, SMTP).                               | C: Élevée, I: Moyenne, D: Faible         |
-| Logs système                | Logique/physique  | Journaux de fonctionnement des services et du système.                          | C: Faible, I: Élevée, D: Moyenne         |
-| Conteneur Docker            | Logique/virtuel   | Conteneurs exécutant des services spécifiques (Mailserver, Web, etc.).          | C: Moyenne, I: Moyenne, D: Élevée        |
-| VPS-DNS                     | Physique/virtuel  | Serveur hébergeant le DNS primaire.                                             | C: Faible, I: Moyenne, D: Moyenne        |
-| VPS-WEB                     | Physique/virtuel  | Serveur hébergeant le site Web, PHP, MariaDB, DNS secondaire.                   | C: Moyenne, I: Moyenne, D: Élevée        |
-| VPS-MAIL                    | Physique/virtuel  | Serveur dédié à la gestion mails.                                               | C: Moyenne, I: Moyenne, D: Élevée        | 
+
+- VPS-DNS : héberge le serveur DNS primaire.
+
+- VPS-WEB : héberge le serveur web, les applications PHP, ainsi qu’un serveur DNS secondaire.
+
+- VPS-MAIL : dédié à la gestion de la messagerie.
+
+L'infrastructure réseau qui et également géré par OVH (notamment les connexions, les routeurs et d'autres équipement mis en place). Un incident sur ces vps pourrait avoir une grande incidence qui serait donc de notre responsabilité en terme de régles de pare feu et de services qui se retrouvent exposés.
+
+
+#### 2.2.2 Biens logiciels et systèmes
+
+Ces biens englobent des services que nous avons installés et configurés ainsi que les couches logiciels ci-dessous :
+
+- Système d'exploitation Debian : OS utilisé sur tous nos vps
+- Services réseau : BIND pour la résolution DNS, NGINX pour l’hébergement web, MariaDB pour les bases de données, et Docker-mailserver pour la messagerie.
+- Conteneurs Docker : Nos services sont hébergés sur des conteneurs ce qui permet de mieux contrôler les communications interservices.
+- Pare-feux et outils de surveillance : UFW pour le filtrage des ports, Fail2Ban pour la détection de comportements anormaux.
+
+Ces services sont interconnectés et un service dépend d'autres services qu'il faudra donc prendre en compte pour l'analyse de sécurité
+
+
+#### 2.2.3 Données
+
+Nous gérons différents types de données sensibles qui méritent une attention particulière :
+
+- Données utilisateurs : stockées dans la base MariaDB, elles incluent potentiellement des informations personnelles ou confidentielles.
+- Zones DNS : informations critiques pour le routage des requêtes vers nos services.
+- Certificats et clés privées : nécessaires pour le chiffrement TLS/SSL (HTTPS, SMTPS).
+- Logs système et applicatifs : utiles pour l’analyse en cas d’incident, mais pouvant contenir des données sensibles.
+- Fichiers de configuration : ils définissent le comportement des services et contiennent parfois des secrets (mots de passe).
+
+Toutes ces données demande une attention particulière en fonction de leur niveau de sensibilité si ces données seraient exposés.
+
+
+#### 2.2.4 Bien immatériels
+
+Pour finir il y a certains bien qui ne sont pas technique mais qui restent tout aussi important. A notre échelle ils sont moindres mais à l'échelle d'une entreprise qui proposerait ces services cela pourrait comprendre une perte d'image et de réputations auprès des utilisateurs, des problèmes de conformités avec la réglementation RGPD qui impose un niveau de protection des données ou bien encore la continuité des services car les services DNS MAIL et WEB sont indispensable au fonctionnement d'une entreprise.
 
 
 ---
