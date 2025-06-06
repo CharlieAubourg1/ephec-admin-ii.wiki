@@ -209,7 +209,7 @@ Avec cette ligne on autorise seulement cette adresse ip à accèder à la zone
 allow-transfer { 54.36.181.46; };
 ```
 
-Il y a aussi le filtrage réseau géré par le firewall (ufw) pour bloquer les connexions TCP/53 non authorisés
+Il y a aussi le filtrage réseau géré par le firewall (ufw) pour bloquer les connexions TCP/53 non autorisés
 
 ![image](https://github.com/user-attachments/assets/e13334dc-cdae-4e73-87a0-45fb175cb056)
 
@@ -235,7 +235,7 @@ Les contre-mesures misent en place :
 
 Contre-mesure mise en place : 
 
-- Utilisation de Let's Encrypt avec renouvellement automatique via Certbot 
+- Utilisation de Let's Encrypt 
 
 ### 6. Accès non autorisé à la base de données
 
