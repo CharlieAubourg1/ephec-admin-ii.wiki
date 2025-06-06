@@ -323,21 +323,16 @@ RTO (Recovery Time Objective) | 3 heures | Reprise possible grâce à des script
 
 ## 7. Amélioration continue
 
-- Revues mensuelles de la configuration
-
-Même en environnement étudiant, il est essentiel d’appliquer une démarche d’amélioration continue, à une échelle réaliste mais régulière. Voici comment nous procédons :
+Voici comment nous procédons pour appliquer une amélioration continue de nos systèmes:
 
 Fréquence | Activité | Détail
 -- | -- | --
 Mensuel | Vérification des règles UFW, des ports ouverts, et du comportement de Fail2ban | Les règles de pare-feu sont revues à l’aide de ufw status et les logs Fail2ban analysés avec fail2ban-client status.
-Trimestriel | Simulation d’accès depuis un conteneur vulnérable (test whitebox) | Un conteneur volontairement mal configuré est déployé pour simuler une compromission et tester l’isolation.
-Bimensuel | Vérification des certificats TLS | Les dates de validité des certificats Let’s Encrypt sont vérifiées avec un script bash, et le renouvellement est automatisé avec certbot.
+Bimensuel | Vérification des certificats TLS | Les dates de validité des certificats Let’s Encrypt sont vérifiées manuellement (pour plus d'optimisation il faut automatisé le renouvellement des certificats)
 
-- Mises à jour régulières documentées
+- Mises à jour régulières
 
-Quand on veut mettre à jour un service, on commence par tester localement sur une VM ou un VPS de test. Ensuite, un script Bash ou un Git hook nous aide à mettre à jour le déploiement une fois qu’on est sûrs que tout fonctionne. Pour éviter les bugs inattendus ou les incompatibilités, on utilise des versions fixes dans nos images Docker. On a décidé de ne jamais utiliser latest dans nos fichiers de déploiement, pour garder le contrôle sur les versions.
-
-- Veille OWASP / CERT-FR / NIST
+Pour éviter les bugs inattendus ou les incompatibilités, on utilise des versions fixes dans nos images Docker. On a décidé de rarement utiliser les versions latest dans nos fichiers de déploiement, pour garder le contrôle sur les versions.
 
 Pour rester à jour sur les nouvelles failles de sécurité, chaque membre de l’équipe est responsable de suivre une ou deux sources fiables dans le domaine de la cybersécurité. L'idée, c’est que tout le monde se spécialise un peu sur un sujet (ex : sécurité des applications web, conteneurs Docker, protocoles réseau, etc.), ce qui permet de couvrir plus large sans que ce soit trop lourd pour une seule personne.
 
