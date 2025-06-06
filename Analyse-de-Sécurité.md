@@ -284,7 +284,6 @@ Les conteneurs dockers sont exécutés avec des utilisateurs non-root afin de li
 
 
 ---
-
 ## 6. Gestion des risques résiduels et plans de réaction
 
 ### 6.1 Risques résiduels
@@ -297,28 +296,30 @@ De plus concernant les mises à jours de notre VPS cela est fait manuellement et
 
 Il faudrait également mettre en place des scripts qui permettent de redémarrer un container docker en cas de panne pour assurer la disponibilié car actuellement ils sont mis à jour manuellement.
 
-De plus des risques sont présent car nos systèmes de logs ne sont pas configurer pour tous nos services ce qui peut causer des problèmes d'intégrité car on ne peut pas vérifier directement si il y a des problèmes , la plupart des test sont fait à la main
+De plus des risques sont présent car nos systèmes de logs ne sont pas configurer pour tous nos services ce qui peut causer des problèmes d'intégrité car on ne peut pas vérifier directement si il y a des problèmes , la plupart des test sont fait à la main.
+
+Il serait également intéressant de créer un système de dashboard pour avoir tous nos logs au même endroit afin de créer des alertes avec prometheus par exemple.
 
 ### 6.2 Détection, réaction, récupération
+
+- **Détection** :
 
 Outil / Méthode | Cible | Détail
 -- | -- | --
 fail2ban | VPS (SSH, mail, web) | Surveillance active des logs, bannissement automatique sur activité suspecte
-Journaux système | Tous services | Analyse régulière des fichiers syslog, auth.log, mail.log, etc.
-Prometheus / Grafana | VPS et conteneurs Docker | Suivi des métriques système, alertes sur charge CPU, réseau, mémoire
+Journaux système | fail2ban, ufw, dns, log mail| Analyse régulière des fichiers syslog, auth.log, mail.log, etc.
 
 - **Réaction** :
-En cas de compromission ou de restriction d'accès, une documentation opérationnelle d’urgence est conservée dans un gestionnaire de mots de passe sécurisé. Cette documentation inclut les étapes de récupération, les coordonnées des administrateurs clés, et les commandes critiques à exécuter.
+En cas de compromission ou de restriction d'accès, nous avons mis en place des règles pour maintenir la disponibilité de nos services. Pour rétablir un service facilement une copie de nos configurations est faite à la fois sur nos pc et à la fois sur gitHub pour pouvoir réagir rapidement et rétablir un service rapidement. 
 
-L’équipe configure des alertes simples via Prometheus + Alertmanager, couplées à une notification par email ou webhook (Discord, Slack, ou Mattermost gratuit). Un seuil critique déclenche une alerte visible par tous les membres de l’équipe.
+Pour l'ensemble de nos VPS nous avons décidé qu'en cas de problème une analyse de tous nos VPS étaient nécessaire pour remédier aux problèmes. Une fois cela fait les services seront rouverts et une documentation de l'incident doit être fait et poster sur notre service de communication en interne afin que tous les membres du groupes soient tenu au courant de l'incident et puissent rétablir le plus rapidement possible nos services si ça arrive à nouveau.
+
 
 - **Récupération** :
 
-Objectif | Valeur | Détail
--- | -- | --
-RPO (Recovery Point Objective) | 1 heure | Sauvegardes automatiques réalisées toutes les heures via des scripts cron. Les bases de données MariaDB, les volumes Docker et les configurations critiques sont archivées.
-RTO (Recovery Time Objective) | 3 heures | Reprise possible grâce à des scripts de restauration stockés dans un dépôt Git privé, combinés à des docker-compose ou docker stack deploy.
+Concernant notre RPO nous pensons avoir besoin que de 3 heures à compter de la découverte d'un problème afin de le résoudre s'il est sur UN seul VPS. Et nous pensons avoir besoin de 10H pour tout rétablir. En effet, nous avons été confronté plusieurs fois à des problèmes et nous avons du réinitialiser nos VPS pour remettre toute les configurations notamment par exemple sur le serveur DNS auquel nous avons perdu accès. Etant donné que des copies des fichiers sur les vps sont faites de temps en temps il est plus facile pour nous de restaurer nos services étant donnés que les services utilisés sur ce cour sont à petite échelle. 
 
+Nous avons également penser à développer notre communication en cas de problèmes majeures avec un VPS ou un service qui serait DOWN. En effet, sur nos moyens de communications, des listes de choses à faire ont été créés pour éviter ce genre de problèmes et pour éviter d'être bloquer ont été créer de cette manière et en suivant les comptes rendues précédant du TP nous pouvons remettre nos services rapidement en ligne
 ---
 
 ## 7. Amélioration continue
