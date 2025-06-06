@@ -200,6 +200,45 @@ Cette section présente les vulnérabilités que nous avons identifiés et qui s
 
 
 
+### 7. Injections SQL sur MariaDB
+
+Pour se protéger des contre les injections SQL, nous avons limité les permissions des utilisateurs SQL afin de restreindre les actions possibles en cas d'exploitation d'une faille. De plus dans le code du container PHP nous utilisons une requête préparer
+
+### 8. Attaque DDoS sur site web
+
+Ici nous avons décidé d'utiliser fail2ban ainsi que notre parefeu bien configuré pour bloquer automatiquement les IP ayant un comportement suspect. Cela permet de limiter l'impact des attaques de déni de service
+
+### 9. Stockage non sécurisé des mails
+
+Les mails stockés sur nos serveurs sont chiffrés, ce qui empêche tout accès non autorisés aux données personnelles même dans le cas ou le serveur est compromis
+
+### 10. Email spoofing
+
+Pour lutter contre l'usurpation d'identité par mail (email spoofing) nous avons configuré SPF, DKIM ainsi que DMARC. Grâce à cela l'origine des mails et authentifié pour ainsi pouvoir filtrer les mails suspects 
+
+### 11. Interception d’emails
+
+L’implémentation du protocole TLS sur les serveurs SMTP garantit que les emails sont chiffrés. Même si les mails sont interceptés on ne peut pas récupérer leur contenu.
+
+### 12. VPS sans pare-feu / SSH vulnérable
+
+Pour sécuriser l'accès à notre vps nous avons désactivé l'accès à notre VPS par l'utilisation de mot de passe pour l'utilisateur root et le guestuser (qui est notre utilisateur principal sur tous les vps) Le port ssh a été changé est et différent sur tous les vps. Nous avons également mis en place une authentification par clé SSH
+
+Nous utilisons également le pare feu UFW pour ouvrir uniquement les ports nécessaires sur notre vps ainsi que fail2Ban pour bloquer les accès non autorisés sur nos services.
+
+### 13. Système VPS pas à jour
+
+Ce point reste à améliorer. Dans notre situation actuel à chaque connexion sur nos vps nous exécutons un sudo apt update && sudo apt upgrade 
+
+### 14. Conflits de ports Docker 
+
+Afin d'éviter les conflits de ports, une liste des ports utilisés a été mises en place dans nos services de communications interne pour chaque VPS pour ainsi éviter tout conflit 
+
+### 15. Droits root dans docker 
+
+Les conteneurs dockers sont exécutés avec des utilisateurs non-root afin de limiter les conséquences en cas de compromission du système 
+
+
 ---
 
 ## 6. Gestion des risques résiduels et plans de réaction
