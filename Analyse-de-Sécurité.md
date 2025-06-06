@@ -169,16 +169,24 @@ Cette section présente les vulnérabilités que nous avons identifiés et qui s
 
 ## 4. Analyse des risques
 
-| # | Bien | Menace | Probabilité | Impact | Niveau de risque | Contre-mesure envisagée |
-|---|------|--------|-------------|--------|------------------|--------------------------|
-| 1 | Mail | Credential stuffing (recyclage de mots de passe) | Élevée | Élevé | Élevé | Authentification forte (SASL), Fail2Ban, mots de passe robustes |
-| 2 | Réseau Docker | Interception de trafic (MITM) entre conteneurs | Moyenne | Moyen | Moyen | Réseaux Docker segmentés, chiffrer les communications internes |
-| 3 | DNS (VPS‑DNS + NS secondaire sur WEB) | Empoisonnement de cache DNS | Faible | Élevé | Moyen | Activation de DNSSEC (enregistrement DS )dans la zone parente manquane|
-| 4 | Web | Injection SQL | Moyenne | Élevé | Élevé | Filtrage d’entrée, pare-feu applicatif (WAF), validation côté serveur |
-| 5 | Logs système | Suppression ou altération de logs | Moyenne | Moyen | Moyen | Centralisation des logs, permissions restreintes, audit régulier |
-| 6 | Clé privée TLS | Fuite ou vol de la clé privée | Faible | Élevé | Moyen | Stockage sécurisé, permissions restrictives, renouvellement automatique TLS |
-| 7 | Base de données utilisateurs | Vol de données sensibles | Élevée | Élevé | Élevé | Chiffrement des mots de passe, utilisateurs limités, accès restreint |
-| 8 | Serveur Web (HTTPS) | Expiration du certificat TLS | Moyenne | Moyen | Moyen | Renouvellement automatique via Certbot, surveillance du certificat |
+
+| N° | Menace                                   | Probabilité | Impact | Estimation du risque | Contre-mesure                                                                 |
+|----|------------------------------------------|-------------|--------|----------------------|--------------------------------------------------------------------------------|
+| 1  | Transfert de zone DNS non autorisé       | Moyenne     | Moyen  | Moyen                | configurer BIND correctement                                                  |
+| 2  | Sniffing DNS (requêtes non chiffrées)    | Forte       | Moyen  | Fort                 | Utilisation de DNS over TLS/HTTPS                                             |
+| 3  | DNS cache poisoning                      | Moyenne     | Fort   | Fort                 | Activation de DNSSEC                                                          |
+| 4  | Service DNS indisponible (DoS, désynchro)| Moyenne     | Moyen  | Moyen                | Monitoring, alertes, serveurs secondaires DNS                                 |
+| 5  | HTTPS sans certificat valide             | Moyenne     | Moyen  | Moyen                | Obtention et renouvellement automatique via Let's Encrypt                     |
+| 6  | Accès non autorisé à la base de données  | Moyenne     | Fort   | Fort                 | Comptes limités en tant qu'invité, base de donnée en local                    |
+| 7  | Injections SQL sur MariaDB               | Moyenne     | Fort   | Fort                 | Validation des entrées, requêtes préparées                                    |
+| 8  | Attaque DDoS sur site web                | Moyenne     | Moyen  | Moyen                | Utilisation de Fail2Ban                                                       |
+| 9  | Stockage non sécurisé des mails          | Moyenne     | Faible | Moyen                | Chiffrement des mails sur l'espace de stockage                                |
+| 10 | Email spoofing                           | Moyenne     | Moyen  | Moyen                | Mise en place correcte de SPF, DKIM, DMARC                                    |
+| 11 | Interception d’emails                    | Moyenne     | Moyen  | Moyen                | TLS obligatoire entre serveurs SMTP                                           |
+| 12 | VPS sans pare-feu / SSH vulnérable       | Forte       | Fort   | Fort                 | Pare-feu configuré, clé SSH uniquement, Fail2Ban                              |
+| 13 | Système VPS pas à jour                   | Forte       | Fort   | Fort                 | Mises à jour automatiques ou régulières                                       |
+| 14 | Conflits de ports Docker                 | Faible      | Faible | Faible               | Communications entre les membres de groupes sur l'utilisation des ports + schéma réseau |
+| 15 | Droits root dans Docker                  | Moyenne     | Fort   | Fort                 | Exécuter les conteneurs en tant qu’utilisateur non root                       |
 
 
 
