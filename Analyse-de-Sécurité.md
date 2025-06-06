@@ -12,9 +12,7 @@ Infrastructure réseau :
 
 #### Description : 
 
-Notre environnement se compose de trois VPS (le quatrième n'est pas encore utilisé). Un pour le DNS, un pour le Web et un pour la messagerie
-
-Chacun protégé par un pare-feu, les adresses IP sont les suivantes :
+Notre environnement se compose de trois VPS principaux, chacun protégé par un pare-feu :
 
 - VPS‑DNS : IPv4 54.36.180.12, IPv6 2001:41d0:302:2200::5e72
 - VPS‑WEB : IPv4 54.36.181.46, IPv6 2001:41d0:302:2200::5e97
@@ -22,11 +20,17 @@ Chacun protégé par un pare-feu, les adresses IP sont les suivantes :
 
 Le VPS-DNS héberge le serveur DNS primaire (ns.l2-4.ephec-ti.be), dont les ports exposés sont 53/TCP et UDP. 
 
-Comme nous pouvons le voir dans le schéma, ce dernier transfert sa zone vers un serveur DNS secondaire (VPS-WEB) grâce au transfert AXFR (type de transaction DNS). Le VPS-WEB héberge une DMZ dans laquelle nous pouvons trouver un serveur web NGINX (www.l2-4.ephec-ti.be et blog.l2-4.ephec-ti.be). Du code PHP est exécuté dans ce serveur et une base de donnée MairiaDB est connecté via un réseau docker isolé (db_net).
+Comme nous pouvons le voir dans le schéma, ce dernier transfert sa zone (ns.l2-4.ephec-ti.be) vers un serveur DNS secondaire (VPS-WEB) grâce au transfert AXFR (type de transaction DNS). 
+Le VPS-WEB héberge : 
+- Une DMZ dans laquelle nous pouvons trouver un serveur web NGINX (www.l2-4.ephec-ti.be et blog.l2-4.ephec-ti.be) exposé sur les ports 80 et 443/TCP. 
+- Un conteneur PHP-FPM (port interne 9000/TCP), exécutant le code applicatif.
+- Une base de données MariaDB (image mariadb:11.1), connectée via un réseau Docker dédié (db_net).
 
 Ce réseau est uniquement réservé aux communications entre PHP et MariaDB, NGINX est exclu pour empêcher un accès réseau immédiat à la DB en cas de compromission du serveur web.
 
-Enfin le VPS-MAIL héberge le serveur mail (mail.l2-4.ephec-ti.be).
+Enfin, le VPS-MAIL héberge un conteneur docker-mailserver (image docker-mailserver:latest) configuré pour les protocoles SMTP, IMAP et POP3 (ports 25, 143, 465, 587, 993). Il est également connecté à un réseau overlay Swarm (10.0.2.84).
+
+L’ensemble des services est orchestré via Docker Swarm, avec chaque VPS configuré comme nœud manager.
 
 ### 2.2 Identification des biens
 
