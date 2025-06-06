@@ -198,7 +198,7 @@ Cette section présente les vulnérabilités que nous avons identifiés et qui s
 
 ## 5. Contre-mesures mises en place
 
-1. ### Transfert de zone DNS non autorisé 
+### 1. Transfert de zone DNS non autorisé 
 
 Une des contres-mesures misent en place se situe dans la configuration du fichier named.conf, pour restreindre le transfert de zone (AXFR) il faut déterminer les adresses ip qui ont accès à cette, dans notre cas, le VPS-WEB (serveur DNS secondaire) : 
 
@@ -212,16 +212,16 @@ Il y a aussi le filtrage réseau géré par le firewall (ufw) pour bloquer les c
 
 ![image](https://github.com/user-attachments/assets/e13334dc-cdae-4e73-87a0-45fb175cb056)
 
-2. ### Sniffing DNS (requêtes non chiffrées)
+### 2. Sniffing DNS (requêtes non chiffrées)
 
 La contre-mesure mis en place a été de bloquer les ports DNS sortants non autorisés (UDP/53, TCP/53) pour forcer l’usage interne
 
-3. ### DNS cache poisoning 
+### 3. DNS cache poisoning 
 
 Les contre-mesures misent en place ont été, d'abords de désactiver la récursivité sur les serveurs autoritatifs : `recursion no;` (depuis le named.conf) et 
 d'ctiver DNSSEC sur toutes les zones (signatures RRSIG, NSEC) `inline-signing yes;` | `dnssec-policy default;`
 
-4. ### Service DNS indisponible (DoS ou désynchronisation)
+### 4. Service DNS indisponible (DoS ou désynchronisation)
 
 Les contre-mesures misent en place :
 
@@ -230,13 +230,13 @@ Les contre-mesures misent en place :
 
 ![image](https://github.com/user-attachments/assets/5afb7a26-f7dc-4c7c-a6ad-0721e74dfd9e)
 
-5. ### HTTPS sans certificat valide
+### 5. HTTPS sans certificat valide
 
 Contre-mesure mise en place : 
 
 - Utilisation de Let's Encrypt avec renouvellement automatique via Certbot 
 
-6. ### Accès non autorisé à la base de données
+### 6. Accès non autorisé à la base de données
 
 Contre-mesure mise en place : 
 
