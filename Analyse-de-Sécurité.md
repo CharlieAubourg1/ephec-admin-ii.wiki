@@ -289,13 +289,15 @@ Les conteneurs dockers sont exécutés avec des utilisateurs non-root afin de li
 
 ### 6.1 Risques résiduels
 
-Bien | Risque | Justification
--- | -- | --
-Web | Attaque zero-day | Une vulnérabilité critique non encore découverte pourrait affecter NGINX, PHP ou un plugin. Aucune mesure ne peut protéger contre une attaque 0-day tant qu'aucun correctif n’est disponible.
-VPS | Panne matérielle | Les VPS étant hébergés chez un fournisseur tiers (OVH), nous restons dépendants de leur infrastructure physique, en cas de défaillance grave ou de panne réseau globale.
-Mail | Spoofing externe | Bien que SPF, DKIM et DMARC soient configurés, certaines failles dans les serveurs destinataires ou une mauvaise propagation DNS peuvent toujours permettre des attaques d’usurpation.
-DNS | DDoS sur le service DNS | Même avec DNSSEC, une attaque par saturation pourrait rendre le service indisponible.
-Cluster Docker | Bug dans l'orchestrateur Docker Swarm | Une mauvaise configuration ou une faille de Docker Swarm peut provoquer une instabilité généralisée ou une coupure de service sur les 3 VPS.
+Malgrès tout cela il risque encore des risques. En effet, pour le risque : HTTPS sans certificat valide
+
+Nous utilisons un renouvellement manuel qui n'est pas le plus adapté. Nous avons correctement utilisés Let's encrypt cependant ce renouvellement n'est pas encore automatisé. C'est une des prochaines choses à faire pour éviter l'expiration de notre certificat sans s'en rendre compte.
+
+De plus concernant les mises à jours de notre VPS cela est fait manuellement et n'est pas encore automatisé. En effet, cela est important pour pouvoir permettre la maj des patch de sécurité qui sont importants.
+
+Il faudrait également mettre en place des scripts qui permettent de redémarrer un container docker en cas de panne pour assurer la disponibilié car actuellement ils sont mis à jour manuellement.
+
+De plus des risques sont présent car nos systèmes de logs ne sont pas configurer pour tous nos services ce qui peut causer des problèmes d'intégrité car on ne peut pas vérifier directement si il y a des problèmes , la plupart des test sont fait à la main
 
 ### 6.2 Détection, réaction, récupération
 
