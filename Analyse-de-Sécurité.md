@@ -67,6 +67,7 @@ Ces services sont interconnectés et un service dépend d'autres services qu'il 
 Nous gérons différents types de données sensibles qui méritent une attention particulière :
 
 - Données utilisateurs : stockées dans la base MariaDB, elles incluent potentiellement des informations personnelles ou confidentielles.
+- Contenu des boîtes mail : courriels envoyés et reçus, pièces jointes, métadonnées ; ils peuvent contenir des informations personnelles, sensibles ou confidentielles, et doivent donc être protégés contre l’accès non autorisé.
 - Zones DNS : informations critiques pour le routage des requêtes vers nos services.
 - Certificats et clés privées : nécessaires pour le chiffrement TLS/SSL (HTTPS, SMTPS).
 - Logs système et applicatifs : utiles pour l’analyse en cas d’incident, mais pouvant contenir des données sensibles.
