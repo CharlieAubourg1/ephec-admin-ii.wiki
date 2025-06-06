@@ -317,7 +317,9 @@ Pour l'ensemble de nos VPS nous avons décidé qu'en cas de problème une analys
 
 - **Récupération** :
 
-Concernant notre RTO nous pensons avoir besoin que de 3 heures à compter de la découverte d'un problème afin de le résoudre s'il est sur UN seul VPS. Et nous pensons avoir besoin de 10H pour le RPO. En effet, nous avons été confronté plusieurs fois à des problèmes et nous avons du réinitialiser nos VPS pour remettre toute les configurations notamment par exemple sur le serveur DNS auquel nous avons perdu accès. Etant donné que des copies des fichiers sur les vps sont faites de temps en temps il est plus facile pour nous de restaurer nos services étant donnés que les services utilisés sur ce cour sont à petite échelle. 
+Concernant notre RTO nous pensons avoir besoin que de 3 heures à compter de la découverte d'un problème afin de le résoudre s'il est sur UN seul VPS. Et nous pensons avoir besoin de 10H pour le RPO.
+A notre échelle ces délais ne sont pas très importants car nos services sont utilisés à des biens éducatifs mais sur une échelle plus grandes ces délais doivent être réduit davantage afin d'éviter toute indisponibilité prolongé des services.
+En effet, nous avons été confronté plusieurs fois à des problèmes et nous avons du réinitialiser nos VPS pour remettre toute les configurations notamment par exemple sur le serveur DNS auquel nous avons perdu accès. Etant donné que des copies des fichiers sur les vps sont faites de temps en temps il est plus facile pour nous de restaurer nos services étant donnés que les services utilisés sur ce cour sont à petite échelle. 
 
 
 Nous avons également penser à développer notre communication en cas de problèmes majeures avec un VPS ou un service qui serait DOWN. En effet, sur nos moyens de communications, des listes de choses à faire ont été créés pour éviter ce genre de problèmes et pour éviter d'être bloquer ont été créer de cette manière et en suivant les comptes rendues précédant du TP nous pouvons remettre nos services rapidement en ligne
