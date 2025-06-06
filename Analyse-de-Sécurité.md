@@ -8,7 +8,7 @@ Voici une analyse de sécurité de l'ensemble de nos services configurés sur no
 
 Infrastructure réseau : 
 
-![schema-reseau drawio(6)](https://github.com/user-attachments/assets/9fb658ae-ee71-4342-9ed4-69d4e147873b)
+![schema-reseau-final drawio](https://github.com/user-attachments/assets/1f6e9a73-5143-45f1-a1bb-dc710fac955c)
 
 #### Description : 
 
