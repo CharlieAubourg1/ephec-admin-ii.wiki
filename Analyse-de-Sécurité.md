@@ -124,12 +124,12 @@ Cette section présente les vulnérabilités que nous avons identifiés et qui s
 - Accès non autorisé aux comptes
 - Stockage non sécurisé des mails
 
-### 3.3.2 Intégrité
+#### 3.3.2 Intégrité
 - email spoofing
 - Mauvaise configuration (SPF,DKIM,DMARC)
 - Falsification de journaux de logs
 
-### 3.3.3 Disponibilité
+#### 3.3.3 Disponibilité
 - Attaque DDOS
 - Blocage du serveur si perçu comme spammeur 
 - Erreur lors de la configuration des ports
